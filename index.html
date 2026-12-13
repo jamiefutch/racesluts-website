@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>RaceSluts — Neural Network &amp; Genetic Algorithm Racing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231e1b2e'/%3E%3Cpath d='M7 13l2-6 4 3M25 13l-2-6-4 3' fill='%23ff5ca8' stroke='%23ffffff' stroke-width='1.1' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ff5ca8' stroke='%23ffffff' stroke-width='1.2'/%3E%3Cpath d='M9 12c2-3 12-3 14 0-2 1.5-12 1.5-14 0z' fill='%23bae6fd'/%3E%3Ccircle cx='16' cy='18.5' r='7.2' fill='%23ffe4d6'/%3E%3Cpath d='M8.5 17c0-4 3-6.5 7.5-6.5s7.5 2.5 7.5 6.5c-1.5-1.8-3.5-2.5-5-1.5-1.5-1.2-3.5-1.2-5 0-1.5-1-3.5-.3-5 1.5z' fill='%23ff7eb6'/%3E%3Cellipse cx='12.8' cy='18.6' rx='1.5' ry='2.1' fill='%232e1065'/%3E%3Cellipse cx='19.2' cy='18.6' rx='1.5' ry='2.1' fill='%232e1065'/%3E%3Ccircle cx='12.3' cy='17.8' r='0.65' fill='%23ffffff'/%3E%3Ccircle cx='18.7' cy='17.8' r='0.65' fill='%23ffffff'/%3E%3Cellipse cx='10.6' cy='20.8' rx='1.4' ry='0.8' fill='%23ff6b9e' opacity='0.75'/%3E%3Cellipse cx='21.4' cy='20.8' rx='1.4' ry='0.8' fill='%23ff6b9e' opacity='0.75'/%3E%3Cpath d='M14.7 21.4q1.3 1.2 2.6 0' fill='none' stroke='%239d174d' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root,
+    [data-theme="antigravity"] {
+      color-scheme: dark;
+      --bg-app: #0b0f17;
+      --bg-panel: #131a26;
+      --bg-panel-alt: #182132;
+      --bg-input: #0e141f;
+      --bg-header-start: #161f30;
+      --bg-header-end: #111826;
+      --bg-hover: #212d42;
+      --bg-bar-track: #1e293b;
+      --bg-card-sub: rgba(11, 15, 23, 0.55);
+      --border: #243044;
+      --border-strong: #32435f;
+      --text-main: #e6edf7;
+      --text-strong: #ffffff;
+      --text-muted: #8b9bb4;
+      --text-dim: #5e6f8a;
+      --accent: #38bdf8;
+      --accent-contrast: #082f49;
+      --backdrop: rgba(6, 10, 18, 0.72);
+      --accent-green: #22c55e;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --status-run-text: #4ade80;
+      --status-pit-text: #38bdf8;
+      --status-wall-text: #f87171;
+      --status-dry-text: #fb923c;
+      --status-mech-text: #94a3b8;
+      --status-100-text: #fde047;
+      --status-100-bg: rgba(250, 204, 21, 0.16);
+      --status-pen-text: #fbbf24;
+      --phase-quali-text: #fbbf24;
+      --phase-race-text: #4ade80;
+      --trend-up-text: #4ade80;
+      --trend-down-text: #f87171;
+      --streak-text: #fde047;
+      --medal-gold-text: #fde047;
+      --medal-silver-text: #e2e8f0;
+      --medal-bronze-text: #fbbf24;
+      --chip-flag-color: #facc15;
+      --chip-parc-color: #d8b4fe;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="vscode-dark"] {
+      color-scheme: dark;
+      --bg-app: #181818;
+      --bg-panel: #1f1f1f;
+      --bg-panel-alt: #252526;
+      --bg-input: #1e1e1e;
+      --bg-header-start: #2c2c2c;
+      --bg-header-end: #252526;
+      --bg-hover: #2a2d2e;
+      --bg-bar-track: #333333;
+      --bg-card-sub: rgba(20, 20, 20, 0.65);
+      --border: #333333;
+      --border-strong: #454545;
+      --text-main: #cccccc;
+      --text-strong: #ffffff;
+      --text-muted: #9d9d9d;
+      --text-dim: #6e7681;
+      --accent: #3794ff;
+      --accent-contrast: #ffffff;
+      --backdrop: rgba(0, 0, 0, 0.72);
+    }
+
+    [data-theme="tokyo-night"] {
+      color-scheme: dark;
+      --bg-app: #1a1b26;
+      --bg-panel: #1f2335;
+      --bg-panel-alt: #24283b;
+      --bg-input: #16161e;
+      --bg-header-start: #24283b;
+      --bg-header-end: #1a1b26;
+      --bg-hover: #292e42;
+      --bg-bar-track: #292e42;
+      --bg-card-sub: rgba(22, 22, 30, 0.65);
+      --border: #292e42;
+      --border-strong: #3b4261;
+      --text-main: #c0caf5;
+      --text-strong: #e0e8ff;
+      --text-muted: #a9b1d6;
+      --text-dim: #565f89;
+      --accent: #7aa2f7;
+      --accent-contrast: #15161e;
+      --backdrop: rgba(12, 13, 20, 0.75);
+    }
+
+    [data-theme="monokai"] {
+      color-scheme: dark;
+      --bg-app: #19181a;
+      --bg-panel: #221f22;
+      --bg-panel-alt: #2d2a2e;
+      --bg-input: #1e1c1e;
+      --bg-header-start: #2d2a2e;
+      --bg-header-end: #221f22;
+      --bg-hover: #383539;
+      --bg-bar-track: #403e41;
+      --bg-card-sub: rgba(25, 24, 26, 0.65);
+      --border: #3a373c;
+      --border-strong: #5b595c;
+      --text-main: #fcfcfa;
+      --text-strong: #ffffff;
+      --text-muted: #c1c0c0;
+      --text-dim: #727072;
+      --accent: #78dce8;
+      --accent-contrast: #19181a;
+      --backdrop: rgba(14, 13, 15, 0.74);
+    }
+
+    [data-theme="catppuccin"] {
+      color-scheme: dark;
+      --bg-app: #11111b;
+      --bg-panel: #1e1e2e;
+      --bg-panel-alt: #242437;
+      --bg-input: #181825;
+      --bg-header-start: #242437;
+      --bg-header-end: #181825;
+      --bg-hover: #313244;
+      --bg-bar-track: #313244;
+      --bg-card-sub: rgba(17, 17, 27, 0.65);
+      --border: #313244;
+      --border-strong: #45475a;
+      --text-main: #cdd6f4;
+      --text-strong: #f5f7ff;
+      --text-muted: #a6adc8;
+      --text-dim: #6c7086;
+      --accent: #89b4fa;
+      --accent-contrast: #11111b;
+      --backdrop: rgba(10, 10, 18, 0.74);
+    }
+
+    [data-theme="solarized-light"] {
+      color-scheme: light;
+      --bg-app: #eee8d5;
+      --bg-panel: #fdf6e3;
+      --bg-panel-alt: #f5eed9;
+      --bg-input: #eee8d5;
+      --bg-header-start: #fdf6e3;
+      --bg-header-end: #eee8d5;
+      --bg-hover: #e3dcc7;
+      --bg-bar-track: #d6ceb7;
+      --bg-card-sub: #eee8d5;
+      --border: #d3cbb7;
+      --border-strong: #93a1a1;
+      --text-main: #334e58;
+      --text-strong: #073642;
+      --text-muted: #586e75;
+      --text-dim: #7c8e91;
+      --accent: #268bd2;
+      --accent-contrast: #ffffff;
+      --backdrop: rgba(7, 54, 66, 0.42);
+      --status-run-text: #15803d;
+      --status-pit-text: #0369a1;
+      --status-wall-text: #b91c1c;
+      --status-dry-text: #c2410c;
+      --status-mech-text: #475569;
+      --status-100-text: #854d0e;
+      --status-100-bg: rgba(234, 179, 8, 0.24);
+      --status-pen-text: #92400e;
+      --phase-quali-text: #92400e;
+      --phase-race-text: #15803d;
+      --trend-up-text: #15803d;
+      --trend-down-text: #b91c1c;
+      --streak-text: #854d0e;
+      --medal-gold-text: #854d0e;
+      --medal-silver-text: #334155;
+      --medal-bronze-text: #9a3412;
+      --chip-flag-color: #92400e;
+      --chip-parc-color: #6b21a8;
+    }
+
+    [data-theme="brutal-acid"] {
+      color-scheme: light;
+      --bg-app: #f4f1ea;
+      --bg-panel: #ffffff;
+      --bg-panel-alt: #ffe600;
+      --bg-input: #ffffff;
+      --bg-header-start: #ffe600;
+      --bg-header-end: #ffe600;
+      --bg-hover: #fff380;
+      --bg-bar-track: #e5e0d5;
+      --bg-card-sub: #f9f6ee;
+      --border: #000000;
+      --border-strong: #000000;
+      --text-main: #000000;
+      --text-strong: #000000;
+      --text-muted: #262626;
+      --text-dim: #525252;
+      --accent: #ff2e93;
+      --accent-contrast: #ffffff;
+      --backdrop: rgba(0, 0, 0, 0.58);
+      --brutal-shadow: #000000;
+      --status-run-text: #15803d;
+      --status-pit-text: #0369a1;
+      --status-wall-text: #b91c1c;
+      --status-dry-text: #c2410c;
+      --status-mech-text: #334155;
+      --status-100-text: #000000;
+      --status-100-bg: #ffe600;
+      --status-pen-text: #92400e;
+      --phase-quali-text: #92400e;
+      --phase-race-text: #15803d;
+      --trend-up-text: #15803d;
+      --trend-down-text: #b91c1c;
+      --streak-text: #92400e;
+      --medal-gold-text: #854d0e;
+      --medal-silver-text: #334155;
+      --medal-bronze-text: #9a3412;
+      --chip-flag-color: #92400e;
+      --chip-parc-color: #6b21a8;
+    }
+
+    [data-theme="brutal-cyber"] {
+      color-scheme: dark;
+      --bg-app: #0c0c0c;
+      --bg-panel: #161616;
+      --bg-panel-alt: #202020;
+      --bg-input: #0c0c0c;
+      --bg-header-start: #161616;
+      --bg-header-end: #161616;
+      --bg-hover: #262626;
+      --bg-bar-track: #2a2a2a;
+      --bg-card-sub: #101010;
+      --border: #b8ff00;
+      --border-strong: #b8ff00;
+      --text-main: #f4f4f5;
+      --text-strong: #ffffff;
+      --text-muted: #a3e635;
+      --text-dim: #71717a;
+      --accent: #b8ff00;
+      --accent-contrast: #000000;
+      --backdrop: rgba(0, 0, 0, 0.78);
+      --brutal-shadow: #b8ff00;
+    }
+
+    [data-theme="brutal-gross"] {
+      color-scheme: light;
+      --bg-app: #7a8b1e;
+      --bg-panel: #c4b72b;
+      --bg-panel-alt: #9ab032;
+      --bg-input: #b8a878;
+      --bg-header-start: #5c3a4d;
+      --bg-header-end: #6e455b;
+      --bg-hover: #d9ff00;
+      --bg-bar-track: #6d6120;
+      --bg-card-sub: #b0a324;
+      --border: #2e1028;
+      --border-strong: #1a1408;
+      --text-main: #1a1408;
+      --text-strong: #120b03;
+      --text-muted: #2e1028;
+      --text-dim: #4a3520;
+      --accent: #ff3b9a;
+      --accent-contrast: #d9ff00;
+      --backdrop: rgba(46, 16, 40, 0.68);
+      --brutal-shadow: #2e1028;
+      --status-run-text: #14532d;
+      --status-pit-text: #1e3a8a;
+      --status-wall-text: #881337;
+      --status-dry-text: #7c2d12;
+      --status-mech-text: #2e1028;
+      --status-100-text: #2e1028;
+      --status-100-bg: #d9ff00;
+      --status-pen-text: #581c87;
+      --phase-quali-text: #d9ff00;
+      --phase-race-text: #d9ff00;
+      --trend-up-text: #14532d;
+      --trend-down-text: #881337;
+      --streak-text: #581c87;
+      --medal-gold-text: #4a3000;
+      --medal-silver-text: #1e293b;
+      --medal-bronze-text: #5c1900;
+      --chip-flag-color: #d9ff00;
+      --chip-parc-color: #ff99d6;
+    }
+
+    [data-theme="brutal-gross"] header {
+      color: #d9ff00;
+    }
+
+    [data-theme="brutal-gross"] header .brand-sub,
+    [data-theme="brutal-gross"] header label {
+      color: #f4d6e8;
+    }
+
+    [data-theme="gove"] {
+      color-scheme: light;
+      --bg-app: #9c9b7a;
+      --bg-panel: #cbbd93;
+      --bg-panel-alt: #ff5500;
+      --bg-input: #e09184;
+      --bg-header-start: #bada55;
+      --bg-header-end: #9ab33b;
+      --bg-hover: #39ff14;
+      --bg-bar-track: #737a42;
+      --bg-card-sub: #d4c49c;
+      --border: #ff00ff;
+      --border-strong: #5e1914;
+      --text-main: #0000cc;
+      --text-strong: #5e1914;
+      --text-muted: #4a120e;
+      --text-dim: #5e4433;
+      --accent: #39ff14;
+      --accent-contrast: #5e1914;
+      --backdrop: rgba(94, 25, 20, 0.65);
+      --brutal-shadow: #ff00ff;
+      --status-run-text: #005500;
+      --status-pit-text: #0000cc;
+      --status-wall-text: #990000;
+      --status-dry-text: #7c2d12;
+      --status-mech-text: #4a120e;
+      --status-100-text: #5e1914;
+      --status-100-bg: #39ff14;
+      --status-pen-text: #6b006b;
+      --phase-quali-text: #5e1914;
+      --phase-race-text: #005500;
+      --trend-up-text: #005500;
+      --trend-down-text: #990000;
+      --streak-text: #6b006b;
+      --medal-gold-text: #5e1914;
+      --medal-silver-text: #0000cc;
+      --medal-bronze-text: #6b006b;
+      --chip-flag-color: #5e1914;
+      --chip-parc-color: #6b006b;
+    }
+
+    [data-theme="gove"] .panel,
+    [data-theme="gove"] .panel-card,
+    [data-theme="gove"] .team-card,
+    [data-theme="gove"] dialog,
+    [data-theme="gove"] .podium-card,
+    [data-theme="gove"] .help-card,
+    [data-theme="gove"] .submenu-panel {
+      border-radius: 0 !important;
+      border: 3px dashed #ff00ff !important;
+      box-shadow: 5px 5px 0 #5e1914 !important;
+    }
+
+    [data-theme="gove"] button,
+    [data-theme="gove"] select,
+    [data-theme="gove"] input,
+    [data-theme="gove"] .round-pill,
+    [data-theme="gove"] .modal-stat,
+    [data-theme="gove"] .status-tag,
+    [data-theme="gove"] .setup-badge,
+    [data-theme="gove"] .control-group,
+    [data-theme="gove"] .live-chip {
+      border-radius: 0 !important;
+      border: 2px solid #5e1914 !important;
+      box-shadow: 2px 2px 0 #ff00ff;
+    }
+
+    [data-theme^="brutal-"] .panel,
+    [data-theme^="brutal-"] .panel-card,
+    [data-theme^="brutal-"] .team-card,
+    [data-theme^="brutal-"] dialog,
+    [data-theme^="brutal-"] .podium-card,
+    [data-theme^="brutal-"] .help-card,
+    [data-theme^="brutal-"] .submenu-panel {
+      border-radius: 0 !important;
+      border: 2px solid var(--border-strong) !important;
+      box-shadow: 4px 4px 0 var(--brutal-shadow, #000000) !important;
+    }
+
+    [data-theme^="brutal-"] button,
+    [data-theme^="brutal-"] select,
+    [data-theme^="brutal-"] input,
+    [data-theme^="brutal-"] .round-pill,
+    [data-theme^="brutal-"] .modal-stat,
+    [data-theme^="brutal-"] .status-tag,
+    [data-theme^="brutal-"] .setup-badge,
+    [data-theme^="brutal-"] .control-group,
+    [data-theme^="brutal-"] .live-chip {
+      border-radius: 0 !important;
+      border-width: 2px !important;
+      box-shadow: 2px 2px 0 var(--brutal-shadow, #000000);
+    }
+
+    [data-theme^="brutal-"] button:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none !important;
+    }
+
+    [data-theme="vscode-light"] {
+      color-scheme: light;
+      --bg-app: #f3f3f3;
+      --bg-panel: #ffffff;
+      --bg-panel-alt: #f8f9fb;
+      --bg-input: #eceff4;
+      --bg-header-start: #ffffff;
+      --bg-header-end: #f3f4f6;
+      --bg-hover: #e5e7eb;
+      --bg-bar-track: #cbd5e1;
+      --bg-card-sub: #f1f5f9;
+      --border: #d1d5db;
+      --border-strong: #94a3b8;
+      --text-main: #1f2937;
+      --text-strong: #0f172a;
+      --text-muted: #4b5563;
+      --text-dim: #6b7280;
+      --accent: #0066b8;
+      --accent-contrast: #ffffff;
+      --backdrop: rgba(15, 23, 42, 0.42);
+      --status-run-text: #15803d;
+      --status-pit-text: #0369a1;
+      --status-wall-text: #b91c1c;
+      --status-dry-text: #c2410c;
+      --status-mech-text: #475569;
+      --status-100-text: #854d0e;
+      --status-100-bg: rgba(234, 179, 8, 0.24);
+      --status-pen-text: #92400e;
+      --phase-quali-text: #92400e;
+      --phase-race-text: #15803d;
+      --trend-up-text: #15803d;
+      --trend-down-text: #b91c1c;
+      --streak-text: #854d0e;
+      --medal-gold-text: #854d0e;
+      --medal-silver-text: #334155;
+      --medal-bronze-text: #9a3412;
+      --chip-flag-color: #92400e;
+      --chip-parc-color: #6b21a8;
+    }
+
+    [data-theme="brutal-acid"] {
+      color-scheme: light;
+      --bg-app: #f4f1ea;
+      --bg-panel: #ffffff;
+      --bg-panel-alt: #ffe600;
+      --bg-input: #ffffff;
+      --bg-header-start: #ffe600;
+      --bg-header-end: #ffe600;
+      --bg-hover: #fff380;
+      --bg-bar-track: #e5e0d5;
+      --bg-card-sub: #f9f6ee;
+      --border: #000000;
+      --border-strong: #000000;
+      --text-main: #000000;
+      --text-strong: #000000;
+      --text-muted: #262626;
+      --text-dim: #525252;
+      --accent: #ff2e93;
+      --accent-contrast: #ffffff;
+      --backdrop: rgba(0, 0, 0, 0.58);
+      --brutal-shadow: #000000;
+      --status-run-text: #15803d;
+      --status-pit-text: #0369a1;
+      --status-wall-text: #b91c1c;
+      --status-dry-text: #c2410c;
+      --status-mech-text: #334155;
+      --status-100-text: #000000;
+      --status-100-bg: #ffe600;
+      --status-pen-text: #92400e;
+      --phase-quali-text: #92400e;
+      --phase-race-text: #15803d;
+      --trend-up-text: #15803d;
+      --trend-down-text: #b91c1c;
+      --streak-text: #92400e;
+      --medal-gold-text: #854d0e;
+      --medal-silver-text: #334155;
+      --medal-bronze-text: #9a3412;
+      --chip-flag-color: #92400e;
+      --chip-parc-color: #6b21a8;
+    }
+
+    [data-theme="brutal-cyber"] {
+      color-scheme: dark;
+      --bg-app: #0c0c0c;
+      --bg-panel: #161616;
+      --bg-panel-alt: #202020;
+      --bg-input: #0c0c0c;
+      --bg-header-start: #161616;
+      --bg-header-end: #161616;
+      --bg-hover: #262626;
+      --bg-bar-track: #2a2a2a;
+      --bg-card-sub: #101010;
+      --border: #b8ff00;
+      --border-strong: #b8ff00;
+      --text-main: #f4f4f5;
+      --text-strong: #ffffff;
+      --text-muted: #a3e635;
+      --text-dim: #71717a;
+      --accent: #b8ff00;
+      --accent-contrast: #000000;
+      --backdrop: rgba(0, 0, 0, 0.78);
+      --brutal-shadow: #b8ff00;
+    }
+
+    [data-theme="brutal-gross"] {
+      color-scheme: light;
+      --bg-app: #7a8b1e;
+      --bg-panel: #c4b72b;
+      --bg-panel-alt: #9ab032;
+      --bg-input: #b8a878;
+      --bg-header-start: #5c3a4d;
+      --bg-header-end: #6e455b;
+      --bg-hover: #d9ff00;
+      --bg-bar-track: #6d6120;
+      --bg-card-sub: #b0a324;
+      --border: #2e1028;
+      --border-strong: #1a1408;
+      --text-main: #1a1408;
+      --text-strong: #120b03;
+      --text-muted: #2e1028;
+      --text-dim: #4a3520;
+      --accent: #ff3b9a;
+      --accent-contrast: #d9ff00;
+      --backdrop: rgba(46, 16, 40, 0.68);
+      --brutal-shadow: #2e1028;
+      --status-run-text: #14532d;
+      --status-pit-text: #1e3a8a;
+      --status-wall-text: #881337;
+      --status-dry-text: #7c2d12;
+      --status-mech-text: #2e1028;
+      --status-100-text: #2e1028;
+      --status-100-bg: #d9ff00;
+      --status-pen-text: #581c87;
+      --phase-quali-text: #d9ff00;
+      --phase-race-text: #d9ff00;
+      --trend-up-text: #14532d;
+      --trend-down-text: #881337;
+      --streak-text: #581c87;
+      --medal-gold-text: #4a3000;
+      --medal-silver-text: #1e293b;
+      --medal-bronze-text: #5c1900;
+      --chip-flag-color: #d9ff00;
+      --chip-parc-color: #ff99d6;
+    }
+
+    [data-theme="brutal-gross"] header {
+      color: #d9ff00;
+    }
+
+    [data-theme="brutal-gross"] header .brand-sub,
+    [data-theme="brutal-gross"] header label {
+      color: #f4d6e8;
+    }
+
+    [data-theme="gove"] {
+      color-scheme: light;
+      --bg-app: #9c9b7a;
+      --bg-panel: #cbbd93;
+      --bg-panel-alt: #ff5500;
+      --bg-input: #e09184;
+      --bg-header-start: #bada55;
+      --bg-header-end: #9ab33b;
+      --bg-hover: #39ff14;
+      --bg-bar-track: #737a42;
+      --bg-card-sub: #d4c49c;
+      --border: #ff00ff;
+      --border-strong: #5e1914;
+      --text-main: #0000cc;
+      --text-strong: #5e1914;
+      --text-muted: #4a120e;
+      --text-dim: #5e4433;
+      --accent: #39ff14;
+      --accent-contrast: #5e1914;
+      --backdrop: rgba(94, 25, 20, 0.65);
+      --brutal-shadow: #ff00ff;
+      --status-run-text: #005500;
+      --status-pit-text: #0000cc;
+      --status-wall-text: #990000;
+      --status-dry-text: #7c2d12;
+      --status-mech-text: #4a120e;
+      --status-100-text: #5e1914;
+      --status-100-bg: #39ff14;
+      --status-pen-text: #6b006b;
+      --phase-quali-text: #5e1914;
+      --phase-race-text: #005500;
+      --trend-up-text: #005500;
+      --trend-down-text: #990000;
+      --streak-text: #6b006b;
+      --medal-gold-text: #5e1914;
+      --medal-silver-text: #0000cc;
+      --medal-bronze-text: #6b006b;
+      --chip-flag-color: #5e1914;
+      --chip-parc-color: #6b006b;
+    }
+
+    [data-theme="gove"] .panel,
+    [data-theme="gove"] .panel-card,
+    [data-theme="gove"] .team-card,
+    [data-theme="gove"] dialog,
+    [data-theme="gove"] .podium-card,
+    [data-theme="gove"] .help-card,
+    [data-theme="gove"] .submenu-panel {
+      border-radius: 0 !important;
+      border: 3px dashed #ff00ff !important;
+      box-shadow: 5px 5px 0 #5e1914 !important;
+    }
+
+    [data-theme="gove"] button,
+    [data-theme="gove"] select,
+    [data-theme="gove"] input,
+    [data-theme="gove"] .round-pill,
+    [data-theme="gove"] .modal-stat,
+    [data-theme="gove"] .status-tag,
+    [data-theme="gove"] .setup-badge,
+    [data-theme="gove"] .control-group,
+    [data-theme="gove"] .live-chip {
+      border-radius: 0 !important;
+      border: 2px solid #5e1914 !important;
+      box-shadow: 2px 2px 0 #ff00ff;
+    }
+
+    [data-theme^="brutal-"] .panel,
+    [data-theme^="brutal-"] .panel-card,
+    [data-theme^="brutal-"] .team-card,
+    [data-theme^="brutal-"] dialog,
+    [data-theme^="brutal-"] .podium-card,
+    [data-theme^="brutal-"] .help-card,
+    [data-theme^="brutal-"] .submenu-panel {
+      border-radius: 0 !important;
+      border: 2px solid var(--border-strong) !important;
+      box-shadow: 4px 4px 0 var(--brutal-shadow, #000000) !important;
+    }
+
+    [data-theme^="brutal-"] button,
+    [data-theme^="brutal-"] select,
+    [data-theme^="brutal-"] input,
+    [data-theme^="brutal-"] .round-pill,
+    [data-theme^="brutal-"] .modal-stat,
+    [data-theme^="brutal-"] .status-tag,
+    [data-theme^="brutal-"] .setup-badge,
+    [data-theme^="brutal-"] .control-group,
+    [data-theme^="brutal-"] .live-chip {
+      border-radius: 0 !important;
+      border-width: 2px !important;
+      box-shadow: 2px 2px 0 var(--brutal-shadow, #000000);
+    }
+
+    [data-theme^="brutal-"] button:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
+
+    /* Top Broadcast Bar */
+    .broadcast-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: linear-gradient(180deg, var(--bg-header-start) 0%, var(--bg-header-end) 100%);
+      border-bottom: 1px solid var(--border-strong);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-status {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 10px;
+      min-inline-size: 0;
+      flex: 1 1 560px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-strong);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      box-shadow: 0 0 8px var(--accent-red);
+      display: inline-block;
+    }
+
+    .brand-dot.live {
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+      animation: pulse-dot 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .phase-pill {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .phase-pill.qualifying {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--phase-quali-text);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .phase-pill.race {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--phase-race-text);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .stat-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      min-inline-size: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .stat-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 220px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .chip strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .chip-ellipsis {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 130px;
+      display: inline-block;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button, .file-btn {
+      background: var(--bg-panel-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    button:hover, .file-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    button:active, .file-btn:active {
+      transform: translateY(1px);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    button.primary:hover {
+      background: var(--accent);
+      filter: brightness(0.92);
+    }
+
+    button.warning {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--phase-quali-text);
+    }
+
+    button.warning:hover {
+      background: rgba(245, 158, 11, 0.28);
+    }
+
+    button.active-speed {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .audio-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .audio-menu-wrap #btnSoundToggle {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right: none;
+    }
+
+    .audio-menu-wrap #btnAudioMenu {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      padding: 5px 6px;
+      font-size: 11px;
+    }
+
+    .audio-submenu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 220px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .audio-submenu[hidden] {
+      display: none;
+    }
+
+    .audio-submenu-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .audio-check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .audio-check-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .audio-submenu #btnTestRadio {
+      margin-top: 2px;
+      justify-content: center;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+
+    .control-group label {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .control-group input[type="text"],
+    .control-group input[type="number"] {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      width: 68px;
+      outline: none;
+      padding: 2px 4px;
+    }
+
+    .control-group input[type="number"] {
+      width: 52px;
+    }
+
+    .control-group input[type="range"] {
+      width: 66px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .speed-group button {
+      padding: 4px 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* Main Workspace Layout */
+    .dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 430px;
+      gap: 12px;
+      padding: 12px;
+      max-width: 1720px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Main Stage */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .canvas-card {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .canvas-card.drag-over {
+      outline: 2px dashed var(--accent);
+      outline-offset: -4px;
+    }
+
+    #trackCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 960 / 640;
+      cursor: crosshair;
+      background: var(--bg-input);
+    }
+
+    .winner-banner {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 15, 23, 0.92);
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      color: #fde047;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .winner-banner.visible {
+      display: flex;
+    }
+
+    .race-lap-hud {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 9;
+      pointer-events: none;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 148px;
+      padding: 8px 12px 7px;
+      border-radius: 10px;
+      background: rgba(11, 15, 23, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .race-lap-hud.visible {
+      display: flex;
+    }
+
+    .race-lap-hud.warning {
+      border-color: rgba(251, 191, 36, 0.75);
+    }
+
+    .race-lap-hud.final {
+      border-color: rgba(248, 113, 113, 0.9);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.4);
+    }
+
+    .race-lap-hud-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .race-lap-hud-main {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #4ade80;
+      line-height: 1.1;
+    }
+
+    .race-lap-hud.warning .race-lap-hud-main {
+      color: #fbbf24;
+    }
+
+    .race-lap-hud.final .race-lap-hud-main {
+      color: #f87171;
+    }
+
+    .race-lap-hud-bar {
+      height: 3px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .race-lap-hud-fill {
+      height: 100%;
+      width: 0%;
+      background: #4ade80;
+      transition: width 0.15s linear;
+    }
+
+    .race-lap-hud.warning .race-lap-hud-fill {
+      background: #fbbf24;
+    }
+
+    .race-lap-hud.final .race-lap-hud-fill {
+      background: #f87171;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 11px;
+      color: rgba(226, 232, 240, 0.6);
+      background: rgba(11, 15, 23, 0.65);
+      padding: 2px 8px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Live Race Ticker */
+    .ticker-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 8px;
+      block-size: 18px;
+      line-height: 18px;
+      margin-bottom: 6px;
+    }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #focusedCarLabel,
+    #chartPanelTitle {
+      flex-shrink: 1;
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #focusedCarLabel {
+      text-align: right;
+    }
+
+    .ticker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 118px;
+      overflow-y: auto;
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: var(--bg-card-sub);
+    }
+
+    .ticker-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      min-width: 52px;
+    }
+
+    .ticker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Right Telemetry Sidebar */
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      contain: layout style;
+    }
+
+    /* Team Strategy & Leaderboard */
+    .team-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .team-card {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .team-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    .team-detail-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .team-detail-btn:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .team-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+      min-inline-size: 16px;
+    }
+
+    .trend-spark {
+      display: block;
+      overflow: visible;
+    }
+
+    .trend-up { color: var(--trend-up-text); }
+    .trend-down { color: var(--trend-down-text); }
+    .trend-flat { color: var(--text-dim); }
+
+    /* Team Detail Popup Modal */
+    dialog.team-modal {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--bg-panel);
+      color: var(--text-main);
+      width: min(520px, 92vw);
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    dialog.team-modal::backdrop {
+      background: var(--backdrop);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-panel-alt);
+      position: sticky;
+      top: 0;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: var(--text-strong);
+      border-color: var(--accent);
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .modal-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .modal-stat {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .modal-stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .modal-stat-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-strong);
+    }
+
+    .modal-car-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .modal-car-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .modal-focus-btn {
+      margin-top: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel-alt);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .modal-focus-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-strong);
+    }
+
+    .team-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      block-size: 20px;
+      overflow: hidden;
+    }
+
+    .rival-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9px;
+      line-height: 1;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(249, 115, 22, 0.2);
+      color: var(--status-dry-text);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      margin-left: 4px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .team-id {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .team-rank {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--text-muted);
+      width: 16px;
+    }
+
+    .team-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .team-name {
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-laps {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-strong);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .team-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      gap: 6px;
+      block-size: 20px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .team-meta-laps {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .setup-badge {
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--text-main);
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.25;
+    }
+
+    .team-cars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .car-mini {
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+      min-inline-size: 0;
+    }
+
+    .car-mini:hover {
+      border-color: var(--border-strong);
+    }
+
+    .car-mini.focused {
+      border-color: var(--accent);
+    }
+
+    .car-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10px;
+      block-size: 16px;
+      line-height: 16px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .car-mini-info {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-tag {
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-size: 9.5px;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .status-RUN { color: var(--status-run-text); }
+    .status-PIT { color: var(--status-pit-text); background: rgba(56, 189, 248, 0.15); }
+    .status-WALL { color: var(--status-wall-text); background: rgba(248, 113, 113, 0.14); }
+    .status-DRY { color: var(--status-dry-text); background: rgba(251, 146, 60, 0.14); }
+    .status-MECH { color: var(--status-mech-text); background: rgba(148, 163, 184, 0.16); }
+    .status-100, .status-FIN { color: var(--status-100-text); background: var(--status-100-bg); }
+    .status-PEN {
+      background: rgba(245, 158, 11, 0.22);
+      color: var(--status-pen-text);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    /* End-of-Race Podium Overlay */
+    .podium-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 11, 18, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+      z-index: 15;
+    }
+
+    .podium-overlay.visible {
+      display: flex;
+    }
+
+    .podium-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde047;
+    }
+
+    .podium-steps {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 12px;
+      width: min(640px, 94%);
+    }
+
+    .podium-card {
+      flex: 1;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+    }
+
+    .podium-card.p1 {
+      border-color: rgba(250, 204, 21, 0.75);
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.18);
+      padding-bottom: 24px;
+    }
+
+    .podium-card.p2 {
+      border-color: rgba(203, 213, 225, 0.55);
+      padding-bottom: 14px;
+    }
+
+    .podium-card.p3 {
+      border-color: rgba(217, 119, 6, 0.55);
+      padding-bottom: 8px;
+    }
+
+    .podium-medal {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .podium-card.p1 .podium-medal { background: rgba(250, 204, 21, 0.2); color: var(--medal-gold-text); }
+    .podium-card.p2 .podium-medal { background: rgba(203, 213, 225, 0.2); color: var(--medal-silver-text); }
+    .podium-card.p3 .podium-medal { background: rgba(217, 119, 6, 0.2); color: var(--medal-bronze-text); }
+
+    .podium-team {
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .podium-drivers {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .podium-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+    }
+
+    /* Drivers Roster Modal */
+    dialog.drivers-modal {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--bg-panel);
+      color: var(--text-main);
+      width: min(820px, 95vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    dialog.drivers-modal::backdrop {
+      background: var(--backdrop);
+      backdrop-filter: blur(3px);
+    }
+
+    .drivers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .driver-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .driver-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .driver-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .driver-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border);
+      color: var(--text-strong);
+    }
+
+    .driver-trait-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      align-self: flex-start;
+    }
+
+    .driver-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .driver-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .mini-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .bar-track {
+      height: 4px;
+      background: var(--bg-bar-track);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .bar-fill-tire {
+      height: 100%;
+      background: #22c55e;
+      transition: width 0.08s linear;
+    }
+
+    .bar-fill-fuel {
+      height: 100%;
+      background: #38bdf8;
+      transition: width 0.08s linear;
+    }
+
+    /* Live Brain & Telemetry */
+    .brain-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 168px;
+      gap: 10px;
+      align-items: stretch;
+      min-block-size: 224px;
+    }
+
+    #nnCanvas {
+      width: 100%;
+      height: 224px;
+      display: block;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .telemetry-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-inline-size: 0;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+    }
+
+    .tele-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      block-size: 16px;
+      line-height: 16px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .tele-row > :first-child {
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .tele-row > :last-child {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .tele-bar-wrap {
+      height: 6px;
+      background: var(--bg-bar-track);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .tele-bar {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    /* Evolution Graph */
+    #evoCanvas {
+      width: 100%;
+      height: 170px;
+      display: block;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .evo-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px 8px;
+      margin-top: 6px;
+      min-block-size: 32px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .evo-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .evo-legend-swatch {
+      width: 10px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    /* Race Director & Predictions Strip */
+    .director-pred-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      margin-bottom: 6px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .strip-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .strip-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .strip-btn {
+      padding: 3px 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      border-radius: 5px;
+    }
+
+    .strip-btn.active-decree {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--status-pen-text);
+    }
+
+    .strip-select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 6px;
+      outline: none;
+    }
+
+    .control-group .strip-select {
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .strip-streak {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--streak-text);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    /* Tabbed Analytics Panel */
+    .chart-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px;
+    }
+
+    .chart-tab {
+      flex: 1;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 5px;
+      justify-content: center;
+    }
+
+    .chart-tab:hover {
+      background: var(--bg-hover);
+      border-color: transparent;
+      color: var(--text-main);
+    }
+
+    .chart-tab.active {
+      background: var(--bg-panel-alt);
+      border-color: var(--accent);
+      color: var(--text-strong);
+    }
+
+    /* Wave 3 Modals (Season, Pit Wall, HoF) */
+    dialog.wide-modal {
+      width: min(720px, 95vw);
+    }
+
+    .modal-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .round-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 6px;
+    }
+
+    .round-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .round-pill.current {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .round-pill.done {
+      border-color: rgba(34, 197, 94, 0.45);
+      opacity: 0.85;
+    }
+
+    .standings-table {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .standing-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      display: grid;
+      grid-template-columns: 28px 1fr 64px 130px;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .atr-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .atr-track {
+      height: 5px;
+      background: var(--bg-bar-track);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .atr-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    .pitwall-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pitwall-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pace-group {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .pace-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .chip-flag {
+      border-color: var(--chip-flag-color);
+      color: var(--chip-flag-color);
+    }
+
+    .chip-parc {
+      border-color: var(--chip-parc-color);
+      color: var(--chip-parc-color);
+    }
+
+    .help-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .help-section[hidden] {
+      display: none;
+    }
+
+    .help-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .help-card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .help-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .help-list strong {
+      color: var(--text-strong);
+    }
+
+    .help-kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-strong);
+    }
+
+    .hof-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hof-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hof-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 220px;
+    }
+
+    .hof-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hof-clone-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .brand-icon-btn {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .brand-icon-btn:hover {
+      transform: scale(1.14) rotate(-3deg);
+    }
+
+    .title-hero-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 16px 12px 10px;
+    }
+
+    .title-hero-art {
+      width: 184px;
+      height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 92, 168, 0.24), rgba(56, 189, 248, 0.08) 62%, transparent 74%);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+      user-select: none;
+    }
+
+    .title-hero-art:hover {
+      transform: scale(1.06);
+    }
+
+    .title-hero-art.giggling {
+      animation: heroGiggleBounce 0.48s ease;
+    }
+
+    @keyframes heroGiggleBounce {
+      0%, 100% { transform: scale(1); }
+      20% { transform: scale(1.1) rotate(-4deg); }
+      45% { transform: scale(1.08) rotate(4deg); }
+      70% { transform: scale(1.1) rotate(-2deg); }
+    }
+
+    .title-hero-art svg {
+      width: 168px;
+      height: 168px;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+    }
+
+    .title-hero-heading {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--text-strong);
+      line-height: 1.05;
+    }
+
+    .title-hero-sub {
+      max-width: 520px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .title-hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 2px 0 4px;
+    }
+
+    .title-hero-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .title-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .new-track-quick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .new-track-quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 14px !important;
+      text-align: left;
+      height: auto !important;
+    }
+
+    .new-track-quick-btn strong {
+      font-size: 13.5px;
+      color: var(--text-strong);
+    }
+
+    .new-track-quick-btn span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+  <header class="broadcast-bar">
+    <div class="brand-status">
+      <div class="brand-title">
+        <span id="liveDot" class="brand-dot"></span>
+        <button id="btnTitleHero" type="button" class="brand-icon-btn" title="Open RaceSluts Title Page" aria-label="Open RaceSluts Title Page">
+          <svg class="brand-icon" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M5 24c-2 2-1.5 6 1.5 7 2 .5 3.5-1.5 3-4z" fill="#ff7eb6" stroke="#1e1b2e" stroke-width="0.9" />
+          <path d="M31 24c2 2 1.5 6-1.5 7-2 .5-3.5-1.5-3-4z" fill="#ff7eb6" stroke="#1e1b2e" stroke-width="0.9" />
+          <path d="M7.5 13.5l2.2-6.5 4.8 3.2z" fill="#ff4d9e" stroke="var(--text-strong, #fff)" stroke-width="1.1" stroke-linejoin="round" />
+          <path d="M28.5 13.5l-2.2-6.5-4.8 3.2z" fill="#ff4d9e" stroke="var(--text-strong, #fff)" stroke-width="1.1" stroke-linejoin="round" />
+          <circle cx="18" cy="18" r="11" fill="#ff4d9e" stroke="var(--text-strong, #fff)" stroke-width="1.3" />
+          <path d="M9.5 13.2c2.5-3.2 14.5-3.2 17 0-2.5 1.8-14.5 1.8-17 0z" fill="#bae6fd" opacity="0.95" />
+          <path d="M18 8.3l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1 1.5-.2z" fill="#fde047" />
+          <circle cx="18" cy="20.6" r="8.2" fill="#ffe4d6" />
+          <path d="M9.8 19.2c.2-4.6 3.8-7.4 8.2-7.4s8 2.8 8.2 7.4c-1.8-2.2-3.8-3-5.4-1.6-1.4-1.5-4.2-1.5-5.6 0-1.6-1.4-3.6-.6-5.4 1.6z" fill="#ff7eb6" />
+          <ellipse cx="14.2" cy="20.8" rx="1.8" ry="2.4" fill="#2e1065" />
+          <ellipse cx="21.8" cy="20.8" rx="1.8" ry="2.4" fill="#2e1065" />
+          <ellipse cx="14.2" cy="21.9" rx="1.1" ry="0.7" fill="#a855f7" />
+          <ellipse cx="21.8" cy="21.9" rx="1.1" ry="0.7" fill="#a855f7" />
+          <circle cx="13.5" cy="19.8" r="0.8" fill="#ffffff" />
+          <circle cx="21.1" cy="19.8" r="0.8" fill="#ffffff" />
+          <circle cx="14.9" cy="21.7" r="0.4" fill="#ffffff" />
+          <circle cx="22.5" cy="21.7" r="0.4" fill="#ffffff" />
+          <path d="M12.2 19.2q1.8-1.4 3.6-.2M20.2 19q1.8-1.2 3.6.2" fill="none" stroke="#1e1b2e" stroke-width="1" stroke-linecap="round" />
+          <ellipse cx="11.5" cy="23.2" rx="1.6" ry="0.9" fill="#ff5ca8" opacity="0.75" />
+          <ellipse cx="24.5" cy="23.2" rx="1.6" ry="0.9" fill="#ff5ca8" opacity="0.75" />
+          <path d="M16.4 23.8q1.6 1.5 3.2 0" fill="none" stroke="#9d174d" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        </button>
+        RACESLUTS
+      </div>
+      <span id="phasePill" class="phase-pill qualifying">PRACTICE 1 03:30</span>
+      <div class="stat-chips">
+        <span class="chip">Gen <strong id="genLabel">P1 Gen 1</strong></span>
+        <span class="chip">Active <strong id="aliveLabel">12/12</strong></span>
+        <span class="chip">Leader <strong id="leaderLabel">—</strong></span>
+        <span class="chip">Weather <strong id="weatherLabel">☀️ Dry 31°C</strong></span>
+        <span class="chip" id="radarChip" style="display:none">Radar <strong id="radarLabel">—</strong></span>
+        <span class="chip chip-flag" id="scChip" style="display:none">Flag <strong id="scLabel">GREEN</strong></span>
+        <span class="chip chip-parc" id="parcFermeChip" style="display:none">🔒 Parc Fermé</span>
+        <span class="chip">Grip <strong id="trackGripLabel">+0%</strong></span>
+        <span class="chip">Tires <strong id="tireAllocLabel">S·M·H</strong></span>
+        <span class="chip">Sim <strong id="simTimeLabel">0.0s</strong></span>
+        <span class="chip">Track <strong id="trackMetaLabel" class="chip-ellipsis">—</strong></span>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button id="btnStartPause" class="primary" type="button" title="Start or pause the simulation (or advance to next race/round)">Start</button>
+      <button id="btnSkipQuali" class="warning" type="button" title="Skip the current Practice or Qualifying session immediately">Skip Session</button>
+      <button id="btnTurboTrain" type="button" title="Headless fast-forward 5 training generations">⚡ +5 Gen</button>
+      <button id="btnAutoDirector" type="button" class="active-speed" title="Auto-focus close wheel-to-wheel battles">Director: On</button>
+      <button id="btnDrivers" type="button" title="View all 12 drivers & personalities">Drivers</button>
+      <button id="btnSeason" type="button" title="6-Round Championship Season, Standings & ATR">🏆 Season</button>
+      <button id="btnPitWall" type="button" title="Team Principal Pit-Wall Strategy & R&D">🎧 Pit Wall</button>
+      <button id="btnHoF" type="button" title="Hall of Fame Champion Genomes">🏛️ HoF</button>
+      <button id="btnRestart" type="button" title="Reset evolution on the current track back to Practice 1 Gen 1">Restart</button>
+      <div class="audio-menu-wrap">
+        <button id="btnSoundToggle" type="button" title="Toggle engine sounds">Sound: Off</button>
+        <button id="btnAudioMenu" type="button" aria-haspopup="true" aria-expanded="false" title="Audio channels &amp; mixer">▾</button>
+        <div id="audioSubmenu" class="audio-submenu" hidden>
+          <div class="audio-submenu-title">Audio Channels</div>
+          <label class="audio-check-row"><input id="chkAudioEngines" type="checkbox" checked /> Engine Ambience</label>
+          <label class="audio-check-row"><input id="chkAudioSpeech" type="checkbox" checked /> Driver Speech (Collisions)</label>
+          <label class="audio-check-row"><input id="chkAudioSfx" type="checkbox" checked /> Collision &amp; Radio SFX</label>
+          <button id="btnTestRadio" type="button" class="strip-btn">🔊 Test Radio Yell</button>
+        </div>
+      </div>
+
+      <div class="control-group" title="Asphalt heatmap overlay">
+        <label for="heatmapSelect">Map</label>
+        <select id="heatmapSelect" class="strip-select">
+          <option value="off">Off</option>
+          <option value="crashes">Crashes</option>
+          <option value="line">Lines</option>
+        </select>
+      </div>
+      <button id="btnMiniSectors" type="button" class="active-speed" title="Toggle purple/green/yellow mini-sector strips">Sectors: On</button>
+      <button id="btnGhostToggle" type="button" class="active-speed" title="Toggle fastest-lap ghost car overlay">Ghost: On</button>
+
+      <div class="speed-group" role="group" aria-label="Simulation speed">
+        <button type="button" data-speed="1" class="active-speed">1×</button>
+        <button type="button" data-speed="2">2×</button>
+        <button type="button" data-speed="4">4×</button>
+        <button type="button" data-speed="8">8×</button>
+        <button type="button" data-speed="16">16×</button>
+      </div>
+
+      <div class="control-group" title="GA mutation rate (1%–30%, default 8%) for neural weights and setup genes">
+        <label for="mutationSlider">Mut <span id="mutationVal">8%</span></label>
+        <input id="mutationSlider" type="range" min="1" max="30" value="8" />
+      </div>
+
+      <div class="control-group" title="Max race time limit in simulated seconds (60–3600s; auto-scales with track length &amp; laps)">
+        <label for="timeLimitInput">Limit(s)</label>
+        <input id="timeLimitInput" type="number" min="60" max="3600" step="10" value="600" />
+      </div>
+
+      <div class="control-group" title="Color theme">
+        <label for="themeSelect">Theme</label>
+        <select id="themeSelect" class="strip-select"></select>
+      </div>
+
+      <div class="control-group" title="Track type / circuit preset">
+        <label for="trackPresetSelect">Track</label>
+        <select id="trackPresetSelect" class="strip-select"></select>
+      </div>
+
+      <div class="control-group" title="Optional deterministic RNG seed (leave blank for random)">
+        <label for="seedInput">Seed</label>
+        <input id="seedInput" type="text" placeholder="random" />
+      </div>
+      <button id="btnNewTrack" type="button" title="Create a new Road Course or Oval/Tri-Oval track">New Track</button>
+      <button id="btnSaveTrack" type="button" title="Export the current track as JSON">Save Track</button>
+      <label class="file-btn" for="loadTrackInput">
+        Load Track
+        <input id="loadTrackInput" class="sr-only" type="file" accept=".json,application/json" />
+      </label>
+      <button id="btnHelp" type="button" title="How RaceSluts works (?)">❓ Help</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="stage-column">
+      <div id="canvasCard" class="canvas-card">
+        <canvas id="trackCanvas" width="960" height="640"></canvas>
+        <div id="raceLapCountdown" class="race-lap-hud" aria-live="polite">
+          <div class="race-lap-hud-sub">
+            <span id="raceLapProgress">LAP 0 / 100</span>
+            <span id="raceLapPct">0%</span>
+          </div>
+          <div id="raceLapRemaining" class="race-lap-hud-main">100 TO GO</div>
+          <div class="race-lap-hud-bar"><div id="raceLapFill" class="race-lap-hud-fill"></div></div>
+        </div>
+        <div id="winnerBanner" class="winner-banner"></div>
+        <div id="battleForecastPill" style="display:none;position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.92);border:1px solid #f59e0b;color:#fde68a;font-family:var(--font-mono);font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:999px;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,0.5)"></div>
+        <div id="podiumOverlay" class="podium-overlay"></div>
+        <div class="canvas-hint">Click any car to inspect NN • Drop track JSON to load</div>
+      </div>
+
+      <div class="ticker-card">
+        <div class="panel-header">
+          <span class="panel-title">Live Race Ticker</span>
+          <span id="bestRecordLabel" class="panel-title">All-Time Best: —</span>
+        </div>
+        <div class="director-pred-strip">
+          <div class="strip-group">
+            <span class="strip-label">Director</span>
+            <button id="btnDirRain" type="button" class="strip-btn" title="Trigger rain now">🌧️ Rain</button>
+            <button id="btnDirSC" type="button" class="strip-btn" title="Deploy Safety Car">⚠️ SC</button>
+            <button id="btnDirDecree" type="button" class="strip-btn" title="Cycle Race Decree (MONSOON / HIGH_WEAR / RESET)">📜 Decree</button>
+            <label for="dirLapsInput" class="strip-label" title="Race laps (per car) to win the race (5–250, step 5, default 50)">Laps</label>
+            <input id="dirLapsInput" type="number" class="strip-select" style="width:62px" min="5" max="250" step="5" value="50" title="Race laps (per car) to win the race (5–250, default 50)" />
+          </div>
+          <div class="strip-group" title="Pick a pre-race winner to build a prediction streak">
+            <label for="predTeamSelect" class="strip-label">Predict</label>
+            <select id="predTeamSelect" class="strip-select">
+              <option value="">Pick Winner...</option>
+            </select>
+            <span id="predStreakLabel" class="strip-streak">Streak: 0</span>
+          </div>
+        </div>
+        <div id="tickerList" class="ticker-list"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar-column">
+      <section class="panel-card">
+        <div class="panel-header">
+          <span class="panel-title">Team Strategy &amp; Leaderboard</span>
+          <span id="targetLapsHeader" class="panel-title">100-Lap Target</span>
+        </div>
+        <div id="teamList" class="team-list"></div>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-header">
+          <span class="panel-title">Live Brain &amp; Telemetry</span>
+          <span id="focusedCarLabel" class="panel-title">Auto-Leader</span>
+        </div>
+        <div class="brain-grid">
+          <canvas id="nnCanvas" width="240" height="224"></canvas>
+          <div class="telemetry-stats">
+            <div class="tele-row"><span>Setup</span><strong id="teleSetup">—</strong></div>
+            <div class="tele-row"><span>Speed</span><strong id="teleSpeed">0 px/s</strong></div>
+            <div>
+              <div class="tele-row"><span>Steer</span><span id="teleSteerVal">0.00</span></div>
+              <div class="tele-bar-wrap"><div id="teleSteerBar" class="tele-bar" style="width:50%"></div></div>
+            </div>
+            <div>
+              <div class="tele-row"><span>Throttle</span><span id="teleThrottleVal">0.00</span></div>
+              <div class="tele-bar-wrap"><div id="teleThrottleBar" class="tele-bar" style="width:50%"></div></div>
+            </div>
+            <div>
+              <div class="tele-row"><span>Tire Life</span><span id="teleTireVal">100%</span></div>
+              <div class="tele-bar-wrap"><div id="teleTireBar" class="tele-bar" style="width:100%;background:#22c55e"></div></div>
+            </div>
+            <div>
+              <div class="tele-row"><span>Fuel</span><span id="teleFuelVal">100%</span></div>
+              <div class="tele-bar-wrap"><div id="teleFuelBar" class="tele-bar" style="width:100%;background:#38bdf8"></div></div>
+            </div>
+            <div class="tele-row"><span>Slip</span><strong id="teleSlipVal">0%</strong></div>
+            <div class="tele-row"><span>Damage</span><strong id="teleDmgVal">0%</strong></div>
+            <div class="tele-row" id="teleBankRow" style="display:none"><span>Banking</span><strong id="teleBankVal">0°</strong></div>
+            <div class="tele-row"><span>Confidence</span><strong id="teleConfidenceVal">50%</strong></div>
+            <div>
+              <div class="tele-row"><span>ERS / Aero</span><span id="teleErsVal">65% · Z</span></div>
+              <div class="tele-bar-wrap"><div id="teleErsBar" class="tele-bar" style="width:65%;background:#38bdf8"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-header">
+          <span id="chartPanelTitle" class="panel-title">Live Evolution Graph (Normalized 0–100)</span>
+          <span id="chartPanelSub" class="panel-title">QUALI | RACE</span>
+        </div>
+        <div class="chart-tabs" role="tablist" aria-label="Analytics chart view">
+          <button type="button" class="chart-tab active" data-chart-tab="evo" role="tab" aria-selected="true">Evolution</button>
+          <button type="button" class="chart-tab" data-chart-tab="trace" role="tab" aria-selected="false">Race Trace</button>
+          <button type="button" class="chart-tab" data-chart-tab="stream" role="tab" aria-selected="false">Streamgraph</button>
+        </div>
+        <canvas id="evoCanvas" width="400" height="170"></canvas>
+        <div id="evoLegend" class="evo-legend"></div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="newTrackModal" class="team-modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span>🛠️ Create New Track</span>
+      </div>
+      <button id="btnCloseNewTrackModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div class="modal-section-title" style="margin-bottom:8px">Quick Generate by Track Type</div>
+        <div class="new-track-quick">
+          <button id="btnQuickNewRoad" type="button" class="new-track-quick-btn primary">
+            <strong>🛣️ Road Course</strong>
+            <span>Left &amp; right turns, hairpins &amp; chicanes</span>
+          </button>
+          <button id="btnQuickNewOval" type="button" class="new-track-quick-btn primary">
+            <strong>🏟️ Oval / Tri-Oval</strong>
+            <span>High-speed banked turns &amp; long straights</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:10px">
+        <div class="modal-section-title">Custom Preset &amp; Seed</div>
+        <div class="strip-group" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="new-track-type-btn active-speed" data-track-type="road">🛣️ Road</button>
+          <button type="button" class="new-track-type-btn" data-track-type="oval">🏟️ Oval / Tri-Oval</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--text-muted)">
+            Layout Preset
+            <select id="newTrackPresetSelect" style="width:100%"></select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--text-muted)">
+            Seed (optional)
+            <input id="newTrackSeedInput" type="text" placeholder="random" style="width:120px" />
+          </label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button id="btnCancelNewTrack" type="button">Cancel</button>
+          <button id="btnCreateNewTrack" type="button" class="primary">Create Track</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="titleModal" class="team-modal wide-modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span>🏁 Welcome to RaceSluts</span>
+      </div>
+      <button id="btnCloseTitleModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="title-hero-wrap">
+        <div id="titleHeroArt" class="title-hero-art" role="button" tabindex="0" title="Click for a cute giggle! ♪" aria-label="Play cute anime giggle">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="54" fill="#1e1b2e" stroke="#ff7eb6" stroke-width="2.5" stroke-dasharray="6 4" />
+            <path d="M18 28l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="#fde047" />
+            <path d="M100 22l1.8 3.6 3.6 1.8-3.6 1.8-1.8 3.6-1.8-3.6-3.6-1.8 3.6-1.8z" fill="#38bdf8" />
+            <path d="M102 78l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6z" fill="#fde047" />
+            <path d="M22 76c-8 6-6 20 5 23 7 1.5 12-5 10-14z" fill="#ff7eb6" stroke="#1e1b2e" stroke-width="2" />
+            <path d="M98 76c8 6 6 20-5 23-7 1.5-12-5-10-14z" fill="#ff7eb6" stroke="#1e1b2e" stroke-width="2" />
+            <path d="M27 44l7-22 15 11z" fill="#ff4d9e" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M93 44l-7-22-15 11z" fill="#ff4d9e" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="60" cy="58" r="34" fill="#ff4d9e" stroke="#ffffff" stroke-width="3" />
+            <path d="M33 43c8-10 46-10 54 0-8 5.5-46 5.5-54 0z" fill="#bae6fd" opacity="0.96" />
+            <path d="M60 26.5l2.2 4.5 4.9.7-3.5 3.4.8 4.9-4.4-2.3-4.4 2.3.8-4.9-3.5-3.4 4.9-.7z" fill="#fde047" stroke="#1e1b2e" stroke-width="0.8" />
+            <circle cx="60" cy="67" r="25.5" fill="#ffe4d6" />
+            <path d="M34.5 62.5c.8-14.5 12-23 25.5-23s24.7 8.5 25.5 23c-5.6-6.8-12-9.4-17-5-4.4-4.6-12.6-4.6-17 0-5-4.4-11.4-1.8-17 5z" fill="#ff7eb6" />
+            <ellipse cx="48" cy="67.5" rx="5.6" ry="7.6" fill="#2e1065" />
+            <ellipse cx="72" cy="67.5" rx="5.6" ry="7.6" fill="#2e1065" />
+            <ellipse cx="48" cy="71" rx="3.4" ry="2.2" fill="#a855f7" />
+            <ellipse cx="72" cy="71" rx="3.4" ry="2.2" fill="#a855f7" />
+            <circle cx="45.8" cy="64.5" r="2.5" fill="#ffffff" />
+            <circle cx="69.8" cy="64.5" r="2.5" fill="#ffffff" />
+            <circle cx="50.2" cy="70.2" r="1.2" fill="#ffffff" />
+            <circle cx="74.2" cy="70.2" r="1.2" fill="#ffffff" />
+            <path d="M41.5 62.2q5.8-4.2 11.6-.6M66.9 61.6q5.8-3.6 11.6.6" fill="none" stroke="#1e1b2e" stroke-width="2.4" stroke-linecap="round" />
+            <ellipse cx="39.5" cy="75.2" rx="5" ry="2.8" fill="#ff5ca8" opacity="0.72" />
+            <ellipse cx="80.5" cy="75.2" rx="5" ry="2.8" fill="#ff5ca8" opacity="0.72" />
+            <path d="M54.8 77q5.2 4.8 10.4 0" fill="none" stroke="#9d174d" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M44 92c4 4 11 6 16 6s12-2 16-6l-4 7c-7 3-17 3-24 0z" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="title-hero-heading">RACESLUTS</div>
+        <div class="title-hero-sub">
+          6 teams of 2 AI-controlled race cars evolve recurrent neural networks and race-day strategy in real time across procedural road courses, banked ovals, and changing weather.
+        </div>
+        <div class="title-hero-pills">
+          <span class="title-hero-pill">🏎️ 6 Teams · 12 Drivers</span>
+          <span class="title-hero-pill">🧠 16 → 10 (+4) → 3 RNN</span>
+          <span class="title-hero-pill">🏟️ Road Courses &amp; Banked Ovals</span>
+          <span class="title-hero-pill">🏆 All-Road · Mixed · All-Oval Seasons</span>
+        </div>
+        <div class="title-hero-actions">
+          <button id="btnTitleClose" type="button" class="primary">▶ Back to Track</button>
+          <button id="btnTitleHelp" type="button">❓ How It Works</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="teamDetailModal" class="team-modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span id="modalTeamSwatch" class="team-swatch"></span>
+        <span id="modalTeamName">Team Details</span>
+      </div>
+      <button id="btnCloseTeamModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div id="modalTeamBody" class="modal-body"></div>
+  </dialog>
+
+  <dialog id="driversModal" class="drivers-modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span>Driver Roster &amp; Characteristics (12 Drivers)</span>
+      </div>
+      <button id="btnCloseDriversModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div id="driversModalBody" class="modal-body"></div>
+  </dialog>
+
+  <dialog id="seasonModal" class="team-modal wide-modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span>🏆 Championship Season (6 Rounds)</span>
+      </div>
+      <button id="btnCloseSeasonModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div id="seasonModalBody" class="modal-body"></div>
+  </dialog>
+
+  <dialog id="pitWallModal" class="team-modal wide-modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span>🎧 Team Principal Pit-Wall</span>
+      </div>
+      <button id="btnClosePitWallModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div id="pitWallModalBody" class="modal-body"></div>
+  </dialog>
+
+  <dialog id="hofModal" class="team-modal wide-modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span>🏛️ Hall of Fame — Champion Genomes</span>
+      </div>
+      <button id="btnCloseHoFModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div id="hofModalBody" class="modal-body"></div>
+  </dialog>
+
+  <dialog id="helpModal" class="team-modal wide-modal">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span>❓ How RaceSluts Works</span>
+      </div>
+      <button id="btnCloseHelpModal" class="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="chart-tabs" role="tablist" aria-label="Help guide sections">
+        <button type="button" class="chart-tab active" data-help-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button type="button" class="chart-tab" data-help-tab="weekend" role="tab" aria-selected="false">Weekend Flow</button>
+        <button type="button" class="chart-tab" data-help-tab="ai" role="tab" aria-selected="false">AI &amp; Evolution</button>
+        <button type="button" class="chart-tab" data-help-tab="tracks" role="tab" aria-selected="false">Tracks &amp; Banking</button>
+        <button type="button" class="chart-tab" data-help-tab="physics" role="tab" aria-selected="false">Physics &amp; Strategy</button>
+        <button type="button" class="chart-tab" data-help-tab="controls" role="tab" aria-selected="false">Controls &amp; Modes</button>
+      </div>
+
+      <section class="help-section" data-help-panel="overview">
+        <div class="help-card">
+          <h4>Core Objective</h4>
+          <p><strong>RaceSluts</strong> pits <strong>6 teams × 2 AI cars</strong> (12 named drivers total) against each other. Each team evolves its own neural-network driving brains and car setup genes to complete the target combined <strong>team laps</strong> (default <strong>100</strong>, adjustable in the Director strip) as fast as possible.</p>
+        </div>
+        <div class="help-card">
+          <h4>How Evolution Works Per Team</h4>
+          <ul class="help-list">
+            <li>Each team maintains its own independent <strong>12-genome gene pool</strong> — teams never share weights with rivals.</li>
+            <li>Every car pairs a recurrent neural network with setup genes (tire compound, wing trim, engine map, fuel load, and pit thresholds).</li>
+            <li>Each driver also has a distinct <strong>personality archetype</strong> (e.g., Aggressive, Late Braker, Smooth Operator, Rain Master) that shapes braking, wear, and wet grip.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h4>Watching &amp; Inspecting Cars</h4>
+          <ul class="help-list">
+            <li>Click any car on the track or in the leaderboard to lock the <strong>Live Brain &amp; Telemetry</strong> inspector onto it (click empty asphalt or enable <strong>Director</strong> for automatic battle focus).</li>
+            <li>The focused car displays its 5 raycast distance sensors, 3 lookahead spline targets, opponent radar link, and mini-sector ribbon.</li>
+            <li>Click <strong>Details</strong> on any team card to inspect its evolved setup, traits, and driver penalties.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="help-section" data-help-panel="weekend" hidden>
+        <div class="help-card">
+          <h4>Full Race Weekend Progression</h4>
+          <ul class="help-list">
+            <li><strong>Practice 1 &amp; 2 (P1 / P2):</strong> Open training heats where teams explore lines and setups. Crashed or stalled generations restart quickly so neural nets learn cornering fast.</li>
+            <li><strong>Knockout Qualifying (Q1 → Q2 → Q3):</strong> Q1 trims 12 cars to 8, Q2 trims 8 to 4, and Q3 sets the front-row pole shootout. Qualifying locks in <strong>Parc Fermé</strong> setup rules for Race 1.</li>
+            <li><strong>Main Race &amp; Podium:</strong> Full target-lap endurance battle with pit stops, changing weather, Safety Cars, and a Top-3 podium ceremony.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h4>6-Round Championship Season &amp; ATR</h4>
+          <ul class="help-list">
+            <li>Open <strong>🏆 Season</strong> to run a 6-round championship across selectable track formats: <strong>All-Road</strong>, <strong>Mixed (Road &amp; Oval)</strong>, or <strong>All-Oval / Tri-Oval</strong>.</li>
+            <li><strong>ATR Handicap:</strong> Aerodynamic &amp; R&amp;D wind-tunnel scaling grants trailing constructors extra mutation/evolution leverage while slightly constraining the championship leader.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="help-section" data-help-panel="ai" hidden>
+        <div class="help-card">
+          <h4>16-Input Elman Recurrent Neural Network</h4>
+          <p>Each car runs a <strong>16 → 10 (+4 recurrent memory) → 3</strong> network at 60 Hz:</p>
+          <ul class="help-list">
+            <li><strong>Inputs (16):</strong> 5 forward/side raycasts, normalized speed, tire life, fuel level, tire thermal delta, 3 future track lookahead curvatures/headings, opponent radar distance/angle, previous steering command, and local track banking angle.</li>
+            <li><strong>Memory (4 Elman Units):</strong> Hidden-state feedback lets drivers remember apex rhythm, braking sequences, and traffic context across ticks.</li>
+            <li><strong>Outputs (3):</strong> Steering torque, throttle/brake pedal, and ERS boost deployment trigger.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h4>Per-Team Genetic Algorithm &amp; Hall of Fame</h4>
+          <ul class="help-list">
+            <li><strong>Champion vs. Challenger:</strong> Car #1 runs the team's current champion genome while Car #2 tests mutated/crossover challengers in live races.</li>
+            <li><strong>Steady-State Replacement:</strong> Faster race/lap fitness scores promote challengers into the pool and adapt mutation rates if a team stagnates.</li>
+            <li><strong>🏛️ Hall of Fame:</strong> Winning genomes are archived locally and can be exported/imported as JSON or cloned onto any team.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="help-section" data-help-panel="tracks" hidden>
+        <div class="help-card">
+          <h4>Circuit Presets</h4>
+          <ul class="help-list">
+            <li><strong>Classic Procedural:</strong> Balanced seeded racing loops with mixed corners and straights.</li>
+            <li><strong>Elaborate Road Courses:</strong> Signature tracks like <strong>Sierra Corkscrew</strong> (7L/4R + ridge chicane), <strong>Pinecrest Park</strong> (Esses + long backstretch), <strong>Technical GP</strong>, and <strong>Procedural Road Course</strong> with genuine left and right turns.</li>
+            <li><strong>Banked Ovals &amp; Tri-Ovals:</strong> <strong>Short Oval</strong> (10°–12°), <strong>Intermediate D-Oval</strong> (progressive 19°–25° multi-groove banking), <strong>Superspeedway Tri-Oval</strong> (32° high-banked pack racing + 18° dogleg), <strong>Asymmetric Tri-Oval</strong> (14°/8°/6° three-turn layout), and <strong>Procedural Oval</strong>.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h4>How Banking &amp; Straights Affect Physics</h4>
+          <ul class="help-list">
+            <li><strong>Corner Banking (6°–33°):</strong> Tilted turns convert lateral G-force into normal load, boosting cornering speed and grip while increasing tire thermal load.</li>
+            <li><strong>Progressive Multi-Groove Banking:</strong> The high outer groove carries extra banking (and grip) compared to the inner apron, rewarding brave outside passes.</li>
+            <li><strong>Long Straights &amp; Wing Trim:</strong> High-wing setups create aero drag that tapers top speed on long straights; low-wing trims fly on superspeedways and road backstretches.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="help-section" data-help-panel="physics" hidden>
+        <div class="help-card">
+          <h4>Tires, Thermal Window &amp; Fuel</h4>
+          <ul class="help-list">
+            <li><strong>Compounds:</strong> 4 Dry slicks (<strong>SS, S, M, H</strong> — 3 nominated each weekend) plus <strong>Wet (W)</strong> treads. Teams must use at least <strong>2 different dry compounds</strong> in a dry race.</li>
+            <li><strong>Thermal Window:</strong> Cold tires suffer <strong>graining</strong> (❄️); overheated tires suffer <strong>blistering</strong> (🔥).</li>
+            <li><strong>Fuel Weight:</strong> Heavy fuel loads slow acceleration and increase tire wear early in a stint.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h4>2026 Active Aero, ERS, Traffic &amp; Penalties</h4>
+          <ul class="help-list">
+            <li><strong>Active Aero (X / Z Mode):</strong> Cars flatten wings into low-drag <strong>X-Mode</strong> on dry straights and switch to high-downforce <strong>Z-Mode</strong> for corners.</li>
+            <li><strong>ERS &amp; Slipstream:</strong> Cars harvest energy under braking and deploy <strong>ERS ⚡</strong> boost on straights; chasing within 95 px gives a tow (+speed) at the cost of dirty-air corner grip.</li>
+            <li><strong>Safety Car &amp; Collisions:</strong> Crashes can trigger <strong>SC / VSC</strong> caution periods. Car-to-car contact awards a <strong>2s drive-through penalty</strong> and triggers comical driver radio yells.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="help-section" data-help-panel="controls" hidden>
+        <div class="help-card">
+          <h4>Transport, Speed &amp; Evolution Controls</h4>
+          <ul class="help-list">
+            <li><strong>Start / Pause &amp; Skip Session:</strong> Start or pause the simulation, or skip the current Practice / Qualifying session immediately. <strong>Restart</strong> resets evolution on the current track to P1 Gen 1.</li>
+            <li><strong>⚡ +5 Gen:</strong> Fast-forwards 5 headless training generations synchronously.</li>
+            <li><strong>Speed (1×–16×):</strong> Adjusts simulation playback speed multiplier.</li>
+            <li><strong>Mut (1%–30%, default 8%):</strong> Base Genetic Algorithm mutation rate for neural-network weights and car setup genes.</li>
+            <li><strong>Limit(s) (60–3600s, step 10):</strong> Maximum simulated race duration before timeout (auto-scales with track length and target laps). Lower it to cut off slow/stalled races early, or raise it for high-lap endurance runs.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h4>Broadcast Overlays, Director &amp; Pit Wall</h4>
+          <ul class="help-list">
+            <li><strong>Director: On/Off:</strong> Auto-tracks close wheel-to-wheel battles (&lt; 0.9s gap) and displays the live Battle Forecast pill.</li>
+            <li><strong>Map (Off / Crashes / Lines):</strong> Toggles asphalt crash-hotspot or racing-line density heatmaps.</li>
+            <li><strong>Sectors: On/Off &amp; Ghost: On/Off:</strong> Toggles Purple/Green/Yellow 18-mini-sector edge strips and the All-Time Fastest Lap translucent Ghost Car.</li>
+            <li><strong>Race Director Strip:</strong> Trigger <strong>🌧️ Rain</strong>, deploy <strong>⚠️ SC</strong> (Safety Car), cycle <strong>📜 Decree</strong> (<code>MONSOON</code> / <code>HIGH_WEAR</code> / <code>RESET</code>), set race distance <strong>Laps (10–500, step 10, default 100)</strong>, or <strong>Predict</strong> the race winner for a streak.</li>
+            <li><strong>Modals (Drivers / 🏆 Season / 🎧 Pit Wall / 🏛️ HoF):</strong> Inspect driver traits, run 6-round All-Road / Mixed / All-Oval championships, issue live pit-wall orders &amp; R&amp;D multipliers (<code>0.5×–2.0×</code>), or clone/export Hall of Fame champion genomes.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h4>Audio, Themes &amp; Track Management</h4>
+          <ul class="help-list">
+            <li><strong>Sound: On/Off &amp; Mixer (▾):</strong> Master audio toggle plus independent switches for <strong>Engine Ambience</strong>, <strong>Driver Speech (Collisions)</strong>, <strong>Collision &amp; Radio SFX</strong>, and <strong>🔊 Test Radio Yell</strong>.</li>
+            <li><strong>Theme (11 Themes):</strong> Switch between dark, light, and neo-brutalist color themes (including <em>Gove</em>), persisted in <code>localStorage</code>.</li>
+            <li><strong>Track / Seed / New Track / Save &amp; Load:</strong> Quick-switch presets, set a deterministic <strong>Seed</strong>, click <strong>New Track</strong> to choose <strong>Road</strong> or <strong>Oval / Tri-Oval</strong>, or Save/Load track JSON (drag-and-drop supported). Click the header mascot icon for the <strong>Title Page</strong>, or press <span class="help-kbd">?</span> to toggle Help.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/prng.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/nn.js"></script>
+  <script src="js/prior_weights.js"></script>
+  <script src="js/ga.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
