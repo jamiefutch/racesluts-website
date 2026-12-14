@@ -1093,7 +1093,7 @@
   }
 
   // Render [16 -> 10 (+4 recurrent) -> 3] Neural Network diagram onto #nnCanvas
-  const NN_INPUT_LABELS = ['R1', 'R2', 'R3', 'R4', 'R5', 'Spd', 'Tir', 'Ful', 'Tmp', 'LA1', 'LA2', 'LA3', 'RDst', 'RLat', 'PSt', 'Bnk', 'L90', 'R90', 'CTE', 'Hdg', 'Crv', 'Grp'];
+  const NN_INPUT_LABELS = ['R1', 'R2', 'R3', 'R4', 'R5', 'Spd', 'Tir', 'Ful', 'Tmp', 'LA1', 'LA2', 'LA3', 'RDst', 'RLat', 'PSt', 'Bnk', 'L90', 'R90', 'CTE', 'Hdg', 'Crv', 'Grp', 'RSpd', 'Rear', 'ERS', 'Slp'];
   const NN_OUTPUT_LABELS = ['STR', 'THR', 'BRK', 'ERS'];
 
   function renderNNDiagram(canvas, car) {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>RaceSluts — Neural Network &amp; Genetic Algorithm Racing</title>
+  <title>RaceSluts — Sluts &amp; Racing &amp; AI - What could go wrong?</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231e1b2e'/%3E%3Cpath d='M7 13l2-6 4 3M25 13l-2-6-4 3' fill='%23ff5ca8' stroke='%23ffffff' stroke-width='1.1' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ff5ca8' stroke='%23ffffff' stroke-width='1.2'/%3E%3Cpath d='M9 12c2-3 12-3 14 0-2 1.5-12 1.5-14 0z' fill='%23bae6fd'/%3E%3Ccircle cx='16' cy='18.5' r='7.2' fill='%23ffe4d6'/%3E%3Cpath d='M8.5 17c0-4 3-6.5 7.5-6.5s7.5 2.5 7.5 6.5c-1.5-1.8-3.5-2.5-5-1.5-1.5-1.2-3.5-1.2-5 0-1.5-1-3.5-.3-5 1.5z' fill='%23ff7eb6'/%3E%3Cellipse cx='12.8' cy='18.6' rx='1.5' ry='2.1' fill='%232e1065'/%3E%3Cellipse cx='19.2' cy='18.6' rx='1.5' ry='2.1' fill='%232e1065'/%3E%3Ccircle cx='12.3' cy='17.8' r='0.65' fill='%23ffffff'/%3E%3Ccircle cx='18.7' cy='17.8' r='0.65' fill='%23ffffff'/%3E%3Cellipse cx='10.6' cy='20.8' rx='1.4' ry='0.8' fill='%23ff6b9e' opacity='0.75'/%3E%3Cellipse cx='21.4' cy='20.8' rx='1.4' ry='0.8' fill='%23ff6b9e' opacity='0.75'/%3E%3Cpath d='M14.7 21.4q1.3 1.2 2.6 0' fill='none' stroke='%239d174d' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root,
@@ -2679,7 +2679,7 @@
         </div>
         <div class="title-hero-pills">
           <span class="title-hero-pill">🏎️ 6 Teams · 12 Drivers</span>
-          <span class="title-hero-pill">🧠 16 → 10 (+4) → 3 RNN</span>
+          <span class="title-hero-pill">🧠 26 → 10 (+10) → 4 RNN</span>
           <span class="title-hero-pill">🏟️ Road Courses &amp; Banked Ovals</span>
           <span class="title-hero-pill">🏆 All-Road · Mixed · All-Oval Seasons</span>
         </div>
@@ -2802,12 +2802,12 @@
 
       <section class="help-section" data-help-panel="ai" hidden>
         <div class="help-card">
-          <h4>16-Input Elman Recurrent Neural Network</h4>
-          <p>Each car runs a <strong>16 → 10 (+4 recurrent memory) → 3</strong> network at 60 Hz:</p>
+          <h4>26-Input Elman Recurrent Neural Network</h4>
+          <p>Each car runs a <strong>26 → 10 (+10 recurrent memory) → 4</strong> network at 60 Hz:</p>
           <ul class="help-list">
-            <li><strong>Inputs (16):</strong> 5 forward/side raycasts, normalized speed, tire life, fuel level, tire thermal delta, 3 future track lookahead curvatures/headings, opponent radar distance/angle, previous steering command, and local track banking angle.</li>
-            <li><strong>Memory (4 Elman Units):</strong> Hidden-state feedback lets drivers remember apex rhythm, braking sequences, and traffic context across ticks.</li>
-            <li><strong>Outputs (3):</strong> Steering torque, throttle/brake pedal, and ERS boost deployment trigger.</li>
+            <li><strong>Inputs (26):</strong> 7 forward/side raycasts, normalized speed, tire life, fuel level, tire thermal delta, 3 future track lookahead angles, opponent radar distance/offset/closing speed, rear proximity, previous steering command, local track banking, cross-track error, heading error, curvature ahead, grip margin, ERS charge, and slipstream strength.</li>
+            <li><strong>Memory (10 Elman Units):</strong> Hidden-state feedback lets drivers remember apex rhythm, braking sequences, and traffic context across ticks.</li>
+            <li><strong>Outputs (4):</strong> Steering torque, throttle pedal, brake pedal, and ERS boost deployment trigger.</li>
           </ul>
         </div>
         <div class="help-card">

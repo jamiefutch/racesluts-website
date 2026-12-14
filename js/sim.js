@@ -601,6 +601,8 @@
             ? C.WET_COMPOUND_ID
             : (isQuali ? softestDry : genome.setupGenes.tireCompound);
           const car = Physics.createCar(team, ci, genome, slot, jitter, driver, startComp);
+          const slotIdx = this.track.gridSlots.indexOf(slot);
+          car.gridPos = (slotIdx >= 0 ? slotIdx : cid) + 1;
           if (isQuali) {
             car.fuel = C.QUALI_FUEL;
           }
@@ -718,8 +720,8 @@
       this.sessionTimerExpired = false;
       this.initWeatherForSession();
       const w = this.getWeatherObj();
-      this.pushTicker('#38bdf8', `Practice 1 Complete → Practice 2 (3:30) · ${w.icon} ${w.label} ${w.tempC}°C`);
-      this.showBanner('PRACTICE 2 (3:30) — FINAL TRAINING', 4.5);
+      this.pushTicker('#38bdf8', `Practice 1 Complete → Practice 2 (3:30) · ${w.icon} ${w.label} ${w.tempC}°C · Live Traffic (racecraft training)`);
+      this.showBanner('PRACTICE 2 (3:30) — FINAL TRAINING · LIVE TRAFFIC', 4.5);
       this.setupHeatOrRace();
     }
 
@@ -1032,7 +1034,7 @@
         safetyCarState: this.safetyCarState,
         ambientTempC: w.tempC,
         startHoldTicks: this.phase === 'RACE' ? C.START_LIGHTS_TICKS : 0,
-        ghostTraffic: this.isQualiPhase() || this.phase === 'PRACTICE_1' || this.phase === 'PRACTICE_2'
+        ghostTraffic: this.isQualiPhase() || this.phase === 'PRACTICE_1'
       };
 
       const callbacks = {
@@ -1185,6 +1187,24 @@
 
       this.simTick += 1;
       this.heatTick += 1;
+
+      
+      
+      
+      if (this.phase === 'RACE' && this.simTick % 30 === 0) {
+        const ordered = this.cars.slice().sort(
+          (a, b) => ((b.laps + b.lapProgress) - (a.laps + a.lapProgress)) || (a.id - b.id)
+        );
+        for (let i = 0; i < ordered.length; i++) {
+          const c = ordered[i];
+          const pos = i + 1;
+          if (c.prevRacePos && pos < c.prevRacePos && c.status === 'RUN' &&
+              c.pitRemainingSec <= 0 && c.pitGhostSec <= 0) {
+            c.overtakes = (c.overtakes || 0) + 1;
+          }
+          c.prevRacePos = pos;
+        }
+      }
       if (!this._usedWallClock && this.autoDirectorHoldTimer > 0) {
         this.autoDirectorHoldTimer = Math.max(0, this.autoDirectorHoldTimer - C.DT);
       }

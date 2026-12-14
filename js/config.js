@@ -222,14 +222,21 @@
     CONTACT_SPEED_LOSS: 0.35,
     CONTACT_YAW_NUDGE: 0.06,
     MAX_PENALTIES_PER_RACE: 4,
+    RACECRAFT_OVERTAKE_BONUS: 8,
+    RACECRAFT_POSITION_BONUS: 12,
+    RACECRAFT_BONUS_CAP: 60,
     START_GRACE_TICKS: 720,
     START_LIGHTS_TICKS: 180,
 
     // Neural Network (§9d — v4: 22 inputs -> 10 hidden (+10 Elman recurrent) -> 4 outputs)
-    GENOME_VERSION: 4,
+    GENOME_VERSION: 5,
     GUARD_RAIL: true,
+    GUARD_RAY_MIN: 0.06,
+    GUARD_RAY_MAX: 0.16,
+    GUARD_MAX_BRAKE: 0.85,
+    REAR_RADAR_DIST: 120,
     SEASON_NN_TRANSFER: true,
-    NN_INPUTS: 22,
+    NN_INPUTS: 26,
     NN_HIDDEN: 10,
     NN_OUTPUTS: 4,
     NN_RECURRENT_UNITS: 10,
@@ -513,6 +520,8 @@
         'Did you forget where the brake pedal is?!',
         'That is coming out of your budget!',
         'I am racing here!',
+        'You drive like Gove!',
+        'Who do you think you are? Booty?',
         'Hey! This is not bumper cars!'
       ],
       aggressor: [

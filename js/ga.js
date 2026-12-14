@@ -15,9 +15,6 @@
   const hbBase = rhBase + REC * HID;
   const hoBase = hbBase + HID;
   const obBase = hoBase + HID * OUT;
-  const LEGACY_IN = 15;
-  const LEGACY_WEIGHT_COUNT = LEGACY_IN * HID + REC * HID + HID + HID * OUT + OUT; // 233
-
   let nextGenomeId = 1;
 
   function clamp(v, min, max) {
@@ -558,10 +555,22 @@
     const collisionPenalty = (car.carCollisions || 0) * 15;
     const wallPenalty = (car.wallHits || 0) * 40;
 
+    
+    
+    const gridPos = Number.isFinite(car.gridPos) ? car.gridPos : 12;
+    const classRank = Number.isFinite(car.classRank) ? car.classRank : 12;
+    const overtakeBonus = (C.RACECRAFT_OVERTAKE_BONUS !== undefined ? C.RACECRAFT_OVERTAKE_BONUS : 8) * (car.overtakes || 0);
+    const positionBonus = (C.RACECRAFT_POSITION_BONUS !== undefined ? C.RACECRAFT_POSITION_BONUS : 12) * Math.max(0, gridPos - classRank);
+    const racecraftBonus = Math.min(
+      C.RACECRAFT_BONUS_CAP !== undefined ? C.RACECRAFT_BONUS_CAP : 60,
+      overtakeBonus + positionBonus
+    );
+
     return (
       laps * 1000 +
       progress * 900 +
-      finBonus -
+      finBonus +
+      racecraftBonus -
       (retiredBad ? 300 : 0) -
       collisionPenalty -
       wallPenalty
@@ -584,7 +593,12 @@
     return pool.map((g, idx) => {
       const weights = new Float64Array(WEIGHT_COUNT);
       if (g && g.nnWeights) {
-        const src = g.nnWeights;
+        let src = g.nnWeights;
+        if ((src.length || 0) !== WEIGHT_COUNT &&
+            global.NeuroNN && typeof global.NeuroNN.remapLegacyPrior === 'function') {
+          const remapped = global.NeuroNN.remapLegacyPrior(src);
+          if (remapped) src = remapped;
+        }
         const len = Math.min(WEIGHT_COUNT, src.length || 0);
         for (let i = 0; i < len; i++) {
           let w = src[i];
@@ -641,12 +655,18 @@
       return null;
     }
     const isCurrent = rawWeights.length === WEIGHT_COUNT;
+    let srcWeights = rawWeights;
     if (!isCurrent) {
-      return null;
+      
+      
+      srcWeights = (global.NeuroNN && typeof global.NeuroNN.remapLegacyPrior === 'function')
+        ? global.NeuroNN.remapLegacyPrior(rawWeights)
+        : null;
+      if (!srcWeights) return null;
     }
     const nnWeights = new Float64Array(WEIGHT_COUNT);
     for (let i = 0; i < WEIGHT_COUNT; i++) {
-      const val = Number(rawWeights[i]);
+      const val = Number(srcWeights[i]);
       if (!Number.isFinite(val)) return null;
       nnWeights[i] = clamp(val, -4.5, 4.5);
     }

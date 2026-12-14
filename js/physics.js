@@ -77,6 +77,9 @@
       wallHits: 0,
       mechRestarts: 0,
       guardHits: 0,
+      overtakes: 0,
+      gridPos: 12,
+      prevRacePos: 0,
       damage: 0,
       wallCooldownSec: 0,
       timePenaltySec: 0,
@@ -119,7 +122,7 @@
       prevSteer: 0,
       hiddenContext: new Float64Array(C.NN_HIDDEN),
       lookaheadPts: [],
-      opponentRadar: { dist: 1, latOffset: 0, relSpeed: 0, targetX: null, targetY: null },
+      opponentRadar: { dist: 1, latOffset: 0, relSpeed: 0, rearDist: 0, targetX: null, targetY: null },
       ersDeploy: 0,
       confidence: 0.5,
       stress: 0,
@@ -572,9 +575,11 @@
     // Opponent radar (closest active collidable rival within 120 px ahead/beside)
     const fwdX = Math.cos(car.angle);
     const fwdY = Math.sin(car.angle);
+    const RADAR_DIST = C.REAR_RADAR_DIST || 120;
     let bestRadarDist = Infinity;
     let bestRadarCross = 0;
     let bestRadarTarget = null;
+    let bestRearDist = Infinity;
     if (Array.isArray(cars) && !(env && env.ghostTraffic)) {
       for (let i = 0; i < cars.length; i++) {
         const other = cars[i];
@@ -582,23 +587,28 @@
         const dx = other.x - car.x;
         const dy = other.y - car.y;
         const d = Math.hypot(dx, dy);
-        if (d > 1e-6 && d <= 120 && d < bestRadarDist) {
-          const dot = (dx * fwdX + dy * fwdY) / d;
-          if (dot > -0.2) {
-            bestRadarDist = d;
-            bestRadarCross = fwdX * dy - fwdY * dx;
-            bestRadarTarget = other;
-          }
+        if (d <= 1e-6 || d > RADAR_DIST) continue;
+        const dot = (dx * fwdX + dy * fwdY) / d;
+        if (dot > -0.2 && d < bestRadarDist) {
+          bestRadarDist = d;
+          bestRadarCross = fwdX * dy - fwdY * dx;
+          bestRadarTarget = other;
+        } else if (dot <= -0.2 && d < bestRearDist) {
+          bestRearDist = d;
         }
       }
     }
-    const rivalDistNorm = bestRadarTarget ? Math.min(1, bestRadarDist / 120) : 1;
+    const rivalDistNorm = bestRadarTarget ? Math.min(1, bestRadarDist / RADAR_DIST) : 1;
     const rawLatOffset = bestRadarTarget ? (bestRadarCross / bestRadarDist) : 0;
     const rivalLatOffset = rawLatOffset < -1 ? -1 : rawLatOffset > 1 ? 1 : rawLatOffset;
+    const rawRelSpeed = bestRadarTarget ? (bestRadarTarget.speed - car.speed) / C.BASE_MAX_SPEED : 0;
+    const rivalRelSpeed = rawRelSpeed < -1 ? -1 : rawRelSpeed > 1 ? 1 : rawRelSpeed;
+    const rearProx = bestRearDist < Infinity ? Math.max(0, Math.min(1, 1 - bestRearDist / RADAR_DIST)) : 0;
     car.opponentRadar = {
       dist: rivalDistNorm,
       latOffset: rivalLatOffset,
-      relSpeed: bestRadarTarget ? (bestRadarTarget.speed - car.speed) : 0,
+      relSpeed: rivalRelSpeed,
+      rearDist: rearProx,
       targetX: bestRadarTarget ? bestRadarTarget.x : null,
       targetY: bestRadarTarget ? bestRadarTarget.y : null
     };
@@ -659,7 +669,11 @@
       crossTrackErr,
       headingErr,
       curvAhead,
-      gripMargin
+      gripMargin,
+      rivalRelSpeed,
+      rearProx,
+      Math.max(0, Math.min(1, car.ersEnergy)),
+      Math.max(0, Math.min(1, car.slipstreamFactor || 0))
     ];
     const nnOut = (env && typeof env.expertOverrideFn === 'function')
       ? env.expertOverrideFn(car, inputs)
@@ -680,9 +694,18 @@
     car.prevSteer = car.steer;
     // Launch control: first 45 ticks force full throttle while NN steering stays live
     car.throttle = effectiveHeatTick < C.LAUNCH_CONTROL_TICKS ? 1.0 : nnOut.throttle;
-    if (C.GUARD_RAIL && car.rays[2] < 0.10 && car.speed > 90) {
-      car.throttle = Math.min(car.throttle, -0.6);
-      car.guardHits = (car.guardHits || 0) + 1;
+    if (C.GUARD_RAIL) {
+      
+      
+      const rayMin = C.GUARD_RAY_MIN !== undefined ? C.GUARD_RAY_MIN : 0.06;
+      const rayMax = C.GUARD_RAY_MAX !== undefined ? C.GUARD_RAY_MAX : 0.16;
+      const rayThreat = Math.max(0, Math.min(1, (rayMax - car.rays[2]) / Math.max(1e-6, rayMax - rayMin)));
+      const speedThreat = Math.max(0, Math.min(1, (car.speed - 60) / 120));
+      const threat = rayThreat * speedThreat;
+      if (threat > 0) {
+        car.throttle = Math.min(car.throttle, -(C.GUARD_MAX_BRAKE !== undefined ? C.GUARD_MAX_BRAKE : 0.85) * threat);
+        if (threat >= 0.95) car.guardHits = (car.guardHits || 0) + 1;
+      }
     }
 
     // 2. Setup parameters, Driver Traits & Calibrated Physics (§9b)

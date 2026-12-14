@@ -17,11 +17,57 @@
   const obBase = hoBase + HID * OUT;
   const WEIGHT_COUNT = obBase + OUT;
 
+  
+  const LEGACY_INPUT_COUNTS = [22, 15];
+
+  function layout(inCount) {
+    const rh = inCount * HID;
+    const hb = rh + REC * HID;
+    const ho = hb + HID;
+    const ob = ho + HID * OUT;
+    return { rhBase: rh, hbBase: hb, hoBase: ho, obBase: ob, count: ob + OUT };
+  }
+
+  
+  
+  
+  function remapLegacyPrior(src) {
+    if (!src || typeof src.length !== 'number') return null;
+    if (src.length === WEIGHT_COUNT) return null;
+    for (let li = 0; li < LEGACY_INPUT_COUNTS.length; li++) {
+      const legacyIn = LEGACY_INPUT_COUNTS[li];
+      if (legacyIn >= IN) continue;
+      const l = layout(legacyIn);
+      if (src.length !== l.count) continue;
+      const out = new Float64Array(WEIGHT_COUNT);
+      for (let h = 0; h < HID; h++) {
+        for (let i = 0; i < legacyIn; i++) {
+          out[h * IN + i] = src[h * legacyIn + i];
+        }
+        for (let r = 0; r < REC; r++) {
+          out[rhBase + h * REC + r] = src[l.rhBase + h * REC + r];
+        }
+        out[hbBase + h] = src[l.hbBase + h];
+        for (let o = 0; o < OUT; o++) {
+          out[hoBase + o * HID + h] = src[l.hoBase + o * HID + h];
+        }
+      }
+      for (let o = 0; o < OUT; o++) {
+        out[obBase + o] = src[l.obBase + o];
+      }
+      return out;
+    }
+    return null;
+  }
+
   function createPriorWeights(rng) {
     const w = new Float64Array(WEIGHT_COUNT);
-    if (global.NeuroPrior && global.NeuroPrior.length === WEIGHT_COUNT) {
+    const loadedPrior = (global.NeuroPrior && global.NeuroPrior.length === WEIGHT_COUNT)
+      ? global.NeuroPrior
+      : remapLegacyPrior(global.NeuroPrior);
+    if (loadedPrior) {
       for (let i = 0; i < WEIGHT_COUNT; i++) {
-        w[i] = global.NeuroPrior[i];
+        w[i] = loadedPrior[i];
       }
       if (!rng) return w;
       for (let i = 0; i < WEIGHT_COUNT; i++) {
@@ -167,6 +213,7 @@
     WEIGHT_COUNT,
     REC_COUNT: REC,
     createPriorWeights,
+    remapLegacyPrior,
     forward
   };
 })(typeof window !== 'undefined' ? window : globalThis);
