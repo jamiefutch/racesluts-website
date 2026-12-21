@@ -2246,30 +2246,61 @@
       transform: scale(1.14) rotate(-3deg);
     }
 
-    .title-hero-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-      padding: 16px 12px 10px;
+    /* Title Page (full-viewport landing dialog) */
+    dialog.title-page {
+      --hero-pink: #ff4d9e;
+      --hero-ink: #1e1b2e;
+      width: 100vw;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow-y: auto;
+      background: var(--bg-app);
+      color: var(--text-main);
     }
 
-    .title-hero-art {
-      width: 184px;
-      height: 184px;
+    .title-page-inner {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title-page .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      justify-content: center;
+    }
+
+    .title-hero {
+      flex: 1 1 auto;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: clamp(8px, 1.5vw, 24px);
+      padding: 32px 24px;
+      background: linear-gradient(180deg, var(--bg-panel-alt), var(--bg-app));
+    }
+
+    .title-hero-art {
+      flex: none;
+      width: clamp(200px, min(27vw, 42vh), 400px);
+      aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 45%, rgba(255, 92, 168, 0.24), rgba(56, 189, 248, 0.08) 62%, transparent 74%);
       cursor: pointer;
       transition: transform 0.16s ease;
       user-select: none;
     }
 
     .title-hero-art:hover {
-      transform: scale(1.06);
+      transform: scale(1.04);
     }
 
     .title-hero-art.giggling {
@@ -2284,50 +2315,184 @@
     }
 
     .title-hero-art svg {
-      width: 168px;
-      height: 168px;
-      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
     .title-hero-heading {
-      font-size: 32px;
+      margin: 0;
+      font-size: clamp(48px, 10.5vw, 168px);
       font-weight: 900;
-      letter-spacing: 0.08em;
+      font-style: italic;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
       color: var(--text-strong);
-      line-height: 1.05;
+      text-shadow: 0.045em 0.045em 0 var(--hero-pink);
     }
 
-    .title-hero-sub {
-      max-width: 520px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--text-muted);
+    /* Red-and-white apex kerb, matching the track renderer */
+    .title-kerb {
+      flex: none;
+      height: 14px;
+      background: repeating-linear-gradient(100deg, #dc2626 0 44px, #f8fafc 44px 88px);
     }
 
-    .title-hero-pills {
+    .title-brief {
+      flex: none;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 32px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 2px 0 4px;
+      flex-direction: column;
+      gap: 22px;
     }
 
-    .title-hero-pill {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-panel-alt);
-      border: 1px solid var(--border-strong);
+    .title-lede {
+      margin: 0;
+      max-width: 44em;
+      font-size: 19px;
+      line-height: 1.45;
+      color: var(--text-strong);
+      text-wrap: balance;
+    }
+
+    .title-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .title-steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      column-gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.45;
       color: var(--text-main);
+    }
+
+    .title-steps li::before {
+      content: counter(step);
+      grid-row: span 2;
+      font-size: 34px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      color: var(--hero-pink);
+    }
+
+    .title-steps strong {
+      font-size: 16px;
+      color: var(--text-strong);
     }
 
     .title-hero-actions {
       display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .title-hero-actions button {
+      min-height: 52px;
+      padding: 0 22px;
+      font-size: 16px;
       justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
+    }
+
+    .title-hero-actions .title-start {
+      min-width: 220px;
+      font-size: 19px;
+      font-weight: 800;
+      background: var(--hero-pink);
+      border-color: var(--hero-pink);
+      color: var(--hero-ink);
+    }
+
+    .title-hero-actions .title-start:hover {
+      filter: brightness(1.08);
+    }
+
+    .title-page :focus-visible {
+      outline: 3px solid var(--text-strong);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .title-hero {
+        flex-direction: column;
+        gap: 4px;
+        padding: 20px 16px;
+      }
+
+      .title-hero-art {
+        width: clamp(120px, 24vh, 220px);
+      }
+
+      .title-hero-heading {
+        font-size: 15.5vw;
+      }
+
+      .title-brief {
+        padding: 20px 18px 24px;
+        gap: 18px;
+      }
+
+      .title-lede {
+        font-size: 17px;
+      }
+
+      .title-steps {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .title-hero-actions button {
+        flex: 1 1 auto;
+        padding: 0 14px;
+      }
+
+      .title-hero-actions .title-start {
+        min-width: 0;
+        flex-grow: 2;
+      }
+    }
+
+    @media (max-width: 760px) and (max-height: 720px) {
+      .title-hero {
+        padding: 10px 16px;
+      }
+
+      .title-hero-art {
+        width: 96px;
+      }
+
+      .title-brief {
+        padding: 14px 18px 16px;
+        gap: 14px;
+      }
+
+      .title-lede {
+        font-size: 16px;
+      }
+
+      .title-steps {
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .title-hero-art,
+      .title-hero-art.giggling {
+        animation: none;
+        transition: none;
+      }
     }
 
     .new-track-quick {
@@ -2634,62 +2799,61 @@
     </div>
   </dialog>
 
-  <dialog id="titleModal" class="team-modal wide-modal">
-    <div class="modal-header">
-      <div class="modal-title-wrap">
-        <span>🏁 Welcome to RaceSluts</span>
-      </div>
-      <button id="btnCloseTitleModal" class="modal-close" type="button" aria-label="Close">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div class="title-hero-wrap">
+  <dialog id="titleModal" class="title-page" aria-labelledby="titleHeading">
+    <div class="title-page-inner">
+      <div class="title-hero">
         <div id="titleHeroArt" class="title-hero-art" role="button" tabindex="0" title="Click for a cute giggle! ♪" aria-label="Play cute anime giggle">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="54" fill="#1e1b2e" stroke="#ff7eb6" stroke-width="2.5" stroke-dasharray="6 4" />
-            <path d="M18 28l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="#fde047" />
-            <path d="M100 22l1.8 3.6 3.6 1.8-3.6 1.8-1.8 3.6-1.8-3.6-3.6-1.8 3.6-1.8z" fill="#38bdf8" />
-            <path d="M102 78l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6z" fill="#fde047" />
-            <path d="M22 76c-8 6-6 20 5 23 7 1.5 12-5 10-14z" fill="#ff7eb6" stroke="#1e1b2e" stroke-width="2" />
-            <path d="M98 76c8 6 6 20-5 23-7 1.5-12-5-10-14z" fill="#ff7eb6" stroke="#1e1b2e" stroke-width="2" />
-            <path d="M27 44l7-22 15 11z" fill="#ff4d9e" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M93 44l-7-22-15 11z" fill="#ff4d9e" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
-            <circle cx="60" cy="58" r="34" fill="#ff4d9e" stroke="#ffffff" stroke-width="3" />
-            <path d="M33 43c8-10 46-10 54 0-8 5.5-46 5.5-54 0z" fill="#bae6fd" opacity="0.96" />
-            <path d="M60 26.5l2.2 4.5 4.9.7-3.5 3.4.8 4.9-4.4-2.3-4.4 2.3.8-4.9-3.5-3.4 4.9-.7z" fill="#fde047" stroke="#1e1b2e" stroke-width="0.8" />
-            <circle cx="60" cy="67" r="25.5" fill="#ffe4d6" />
-            <path d="M34.5 62.5c.8-14.5 12-23 25.5-23s24.7 8.5 25.5 23c-5.6-6.8-12-9.4-17-5-4.4-4.6-12.6-4.6-17 0-5-4.4-11.4-1.8-17 5z" fill="#ff7eb6" />
-            <ellipse cx="48" cy="67.5" rx="5.6" ry="7.6" fill="#2e1065" />
-            <ellipse cx="72" cy="67.5" rx="5.6" ry="7.6" fill="#2e1065" />
-            <ellipse cx="48" cy="71" rx="3.4" ry="2.2" fill="#a855f7" />
-            <ellipse cx="72" cy="71" rx="3.4" ry="2.2" fill="#a855f7" />
-            <circle cx="45.8" cy="64.5" r="2.5" fill="#ffffff" />
-            <circle cx="69.8" cy="64.5" r="2.5" fill="#ffffff" />
-            <circle cx="50.2" cy="70.2" r="1.2" fill="#ffffff" />
-            <circle cx="74.2" cy="70.2" r="1.2" fill="#ffffff" />
-            <path d="M41.5 62.2q5.8-4.2 11.6-.6M66.9 61.6q5.8-3.6 11.6.6" fill="none" stroke="#1e1b2e" stroke-width="2.4" stroke-linecap="round" />
-            <ellipse cx="39.5" cy="75.2" rx="5" ry="2.8" fill="#ff5ca8" opacity="0.72" />
-            <ellipse cx="80.5" cy="75.2" rx="5" ry="2.8" fill="#ff5ca8" opacity="0.72" />
-            <path d="M54.8 77q5.2 4.8 10.4 0" fill="none" stroke="#9d174d" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M44 92c4 4 11 6 16 6s12-2 16-6l-4 7c-7 3-17 3-24 0z" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
-          </svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="#1e1b2e" stroke="#ff7eb6" stroke-width="2.5" stroke-dasharray="6 4" />
+          <path d="M18 28l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" fill="#fde047" />
+          <path d="M100 22l1.8 3.6 3.6 1.8-3.6 1.8-1.8 3.6-1.8-3.6-3.6-1.8 3.6-1.8z" fill="#38bdf8" />
+          <path d="M102 78l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6z" fill="#fde047" />
+          <path d="M22 76c-8 6-6 20 5 23 7 1.5 12-5 10-14z" fill="#ff7eb6" stroke="#1e1b2e" stroke-width="2" />
+          <path d="M98 76c8 6 6 20-5 23-7 1.5-12-5-10-14z" fill="#ff7eb6" stroke="#1e1b2e" stroke-width="2" />
+          <path d="M27 44l7-22 15 11z" fill="#ff4d9e" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M93 44l-7-22-15 11z" fill="#ff4d9e" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="60" cy="58" r="34" fill="#ff4d9e" stroke="#ffffff" stroke-width="3" />
+          <path d="M33 43c8-10 46-10 54 0-8 5.5-46 5.5-54 0z" fill="#bae6fd" opacity="0.96" />
+          <path d="M60 26.5l2.2 4.5 4.9.7-3.5 3.4.8 4.9-4.4-2.3-4.4 2.3.8-4.9-3.5-3.4 4.9-.7z" fill="#fde047" stroke="#1e1b2e" stroke-width="0.8" />
+          <circle cx="60" cy="67" r="25.5" fill="#ffe4d6" />
+          <path d="M34.5 62.5c.8-14.5 12-23 25.5-23s24.7 8.5 25.5 23c-5.6-6.8-12-9.4-17-5-4.4-4.6-12.6-4.6-17 0-5-4.4-11.4-1.8-17 5z" fill="#ff7eb6" />
+          <ellipse cx="48" cy="67.5" rx="5.6" ry="7.6" fill="#2e1065" />
+          <ellipse cx="72" cy="67.5" rx="5.6" ry="7.6" fill="#2e1065" />
+          <ellipse cx="48" cy="71" rx="3.4" ry="2.2" fill="#a855f7" />
+          <ellipse cx="72" cy="71" rx="3.4" ry="2.2" fill="#a855f7" />
+          <circle cx="45.8" cy="64.5" r="2.5" fill="#ffffff" />
+          <circle cx="69.8" cy="64.5" r="2.5" fill="#ffffff" />
+          <circle cx="50.2" cy="70.2" r="1.2" fill="#ffffff" />
+          <circle cx="74.2" cy="70.2" r="1.2" fill="#ffffff" />
+          <path d="M41.5 62.2q5.8-4.2 11.6-.6M66.9 61.6q5.8-3.6 11.6.6" fill="none" stroke="#1e1b2e" stroke-width="2.4" stroke-linecap="round" />
+          <ellipse cx="39.5" cy="75.2" rx="5" ry="2.8" fill="#ff5ca8" opacity="0.72" />
+          <ellipse cx="80.5" cy="75.2" rx="5" ry="2.8" fill="#ff5ca8" opacity="0.72" />
+          <path d="M54.8 77q5.2 4.8 10.4 0" fill="none" stroke="#9d174d" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M44 92c4 4 11 6 16 6s12-2 16-6l-4 7c-7 3-17 3-24 0z" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+        </svg>
         </div>
-        <div class="title-hero-heading">RACESLUTS</div>
-        <div class="title-hero-sub">
-          6 teams of 2 AI-controlled race cars evolve recurrent neural networks and race-day strategy in real time across procedural road courses, banked ovals, and changing weather.
-        </div>
-        <div class="title-hero-pills">
-          <span class="title-hero-pill">🏎️ 6 Teams · 12 Drivers</span>
-          <span class="title-hero-pill">🧠 26 → 10 (+10) → 4 RNN</span>
-          <span class="title-hero-pill">🏟️ Road Courses &amp; Banked Ovals</span>
-          <span class="title-hero-pill">🏆 All-Road · Mixed · All-Oval Seasons</span>
-        </div>
+        <h1 id="titleHeading" class="title-hero-heading">RACESLUTS</h1>
+      </div>
+      <div class="title-kerb" aria-hidden="true"></div>
+      <div class="title-brief">
+        <p class="title-lede">Twelve AI drivers in six rival teams are teaching themselves to race. Send them out, pick a favorite, and watch them get faster.</p>
+        <ol class="title-steps">
+          <li><strong>Start the cars</strong><span>They run practice and qualifying, then line up for the race.</span></li>
+          <li><strong>Follow a driver</strong><span>Click any car on the track to see what its brain is doing.</span></li>
+          <li><strong>Stir things up</strong><span>Call in rain or a safety car, or run a team from the Pit Wall.</span></li>
+        </ol>
         <div class="title-hero-actions">
-          <button id="btnTitleClose" type="button" class="primary">▶ Back to Track</button>
-          <button id="btnTitleHelp" type="button">❓ How It Works</button>
+          <button id="btnTitleStart" type="button" class="title-start" autofocus>Start Now</button>
+          <button id="btnTitleHelp" type="button">How It Works</button>
         </div>
       </div>
+      <button id="btnCloseTitleModal" class="modal-close" type="button" title="Go to the track without starting" aria-label="Close title page">&times;</button>
     </div>
   </dialog>
+  <script>
+    // Open before the app scripts load so the title page is the first thing visitors see
+    document.getElementById('titleModal').showModal();
+  </script>
 
   <dialog id="teamDetailModal" class="team-modal">
     <div class="modal-header">

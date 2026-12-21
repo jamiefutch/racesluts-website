@@ -159,7 +159,7 @@
     const titleModal = document.getElementById('titleModal');
     const btnTitleHero = document.getElementById('btnTitleHero');
     const btnCloseTitleModal = document.getElementById('btnCloseTitleModal');
-    const btnTitleClose = document.getElementById('btnTitleClose');
+    const btnTitleStart = document.getElementById('btnTitleStart');
     const btnTitleHelp = document.getElementById('btnTitleHelp');
     const titleHeroArt = document.getElementById('titleHeroArt');
     const newTrackModal = document.getElementById('newTrackModal');
@@ -539,6 +539,9 @@
 
     if (btnTitleHero && titleModal) {
       btnTitleHero.addEventListener('click', () => {
+        // Mid-session the button only returns to the track, so it never pauses or restarts
+        const canStart = !sim.running && !sim.raceEnded;
+        if (btnTitleStart) btnTitleStart.textContent = canStart ? 'Start Now' : 'Back to Track';
         if (!titleModal.open) titleModal.showModal();
       });
       if (btnCloseTitleModal) {
@@ -546,14 +549,15 @@
           if (titleModal.open) titleModal.close();
         });
       }
-      if (btnTitleClose) {
-        btnTitleClose.addEventListener('click', () => {
+      if (btnTitleStart) {
+        btnTitleStart.addEventListener('click', () => {
           if (titleModal.open) titleModal.close();
+          if (!sim.running && !sim.raceEnded) btnStartPause.click();
         });
       }
       if (btnTitleHelp && helpModal) {
+        // Help stacks above the title page, so closing it returns here
         btnTitleHelp.addEventListener('click', () => {
-          if (titleModal.open) titleModal.close();
           if (!helpModal.open) helpModal.showModal();
         });
       }
@@ -574,9 +578,6 @@
           }
         });
       }
-      titleModal.addEventListener('click', (e) => {
-        if (e.target === titleModal) titleModal.close();
-      });
     }
 
     if (btnHoF && hofModal) {
