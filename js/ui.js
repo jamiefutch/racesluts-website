@@ -182,6 +182,7 @@
     let pointerDownInDrivers = false;
     let pointerDownInSeason = false;
     let pointerDownInHoF = false;
+    let pointerDownInPitWall = false;
 
     const teleSetup = document.getElementById('teleSetup');
     const teleSpeed = document.getElementById('teleSpeed');
@@ -445,6 +446,7 @@
       pitWallModal.addEventListener('click', (e) => {
         if (e.target === pitWallModal) pitWallModal.close();
       });
+      pitWallModalBody.addEventListener('pointerdown', () => { pointerDownInPitWall = true; });
       pitWallModalBody.addEventListener('change', (e) => {
         if (e.target.id === 'pitWallTeamSelect') {
           const tid = parseInt(e.target.value, 10);
@@ -1056,7 +1058,7 @@
       const x = ((e.clientX - rect.left) / rect.width) * C.CANVAS_WIDTH;
       const y = ((e.clientY - rect.top) / rect.height) * C.CANVAS_HEIGHT;
       let closest = null;
-      let bestDist = 24;
+      let bestDist = Math.max(24, (22 * C.CANVAS_WIDTH) / rect.width);
       for (const car of sim.cars) {
         const d = Math.hypot(car.x - x, car.y - y);
         if (d < bestDist) {
@@ -1086,6 +1088,7 @@
     // Delegated click handlers bound once so 15 Hz UI refreshes never drop clicks
     teamList.addEventListener('pointerdown', () => { pointerDownInList = true; });
     window.addEventListener('pointerup', () => {
+      pointerDownInPitWall = false;
       pointerDownInList = false;
       pointerDownInModal = false;
       pointerDownInDrivers = false;
@@ -1093,6 +1096,7 @@
       pointerDownInHoF = false;
     });
     window.addEventListener('pointercancel', () => {
+      pointerDownInPitWall = false;
       pointerDownInList = false;
       pointerDownInModal = false;
       pointerDownInDrivers = false;
@@ -1398,14 +1402,19 @@
 
     function updatePitWallLiveStatus() {
       const box = document.getElementById('pitWallLiveStatus');
-      if (!box || !pitWallModal || !pitWallModal.open) return;
+      if (!box || !pitWallModal || !pitWallModal.open || pointerDownInPitWall) return;
       const tid = pitWallUi.teamId;
+      const setHtml = (html) => {
+        if (box.lastHtml === html) return;
+        box.lastHtml = html;
+        box.innerHTML = html;
+      };
       if (tid < 0 || !sim.teams[tid]) {
-        box.innerHTML = '<div style="font-size:11.5px;color:var(--text-muted)">Spectator mode active — select a team above to issue live pit wall orders.</div>';
+        setHtml('<div style="font-size:11.5px;color:var(--text-muted)">Spectator mode active — select a team above to issue live pit wall orders.</div>');
         return;
       }
       const team = sim.teams[tid];
-      box.innerHTML = `
+      setHtml(`
         <div class="modal-grid-2">
           ${team.cars.map((c) => {
             if (!c) return '';
@@ -1425,7 +1434,7 @@
             `;
           }).join('')}
         </div>
-      `;
+      `);
     }
 
     function renderPitWallModal() {

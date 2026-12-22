@@ -663,13 +663,13 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       background: var(--bg-app);
       color: var(--text-main);
       font-family: var(--font-sans);
       font-size: 13px;
       line-height: 1.35;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* Top Broadcast Bar */
@@ -988,12 +988,13 @@
 
     @media (max-width: 1180px) {
       .dashboard {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
     /* Main Stage */
     .stage-column {
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1221,6 +1222,7 @@
 
     /* Right Telemetry Sidebar */
     .sidebar-column {
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -2431,6 +2433,13 @@
       filter: brightness(1.08);
     }
 
+    .app-version {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
     .title-page :focus-visible {
       outline: 3px solid var(--text-strong);
       outline-offset: 3px;
@@ -2496,6 +2505,137 @@
 
       .title-steps {
         gap: 8px;
+      }
+    }
+
+    @media (max-width: 760px), (max-height: 500px) {
+      .broadcast-bar {
+        position: static;
+      }
+
+      .brand-status {
+        flex-basis: 100%;
+      }
+
+      .chart-tabs {
+        flex-wrap: wrap;
+      }
+
+      .controls-bar {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+
+      .speed-group,
+      .strip-group {
+        flex-wrap: wrap;
+      }
+
+      .control-group {
+        max-width: 100%;
+      }
+
+      .control-group select {
+        min-width: 0;
+      }
+
+      .modal-body > div {
+        min-width: 0;
+      }
+
+      #newTrackModal .modal-body div[style*="grid-template-columns"],
+      .modal-grid-2 {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+
+      #newTrackModal .new-track-quick {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #newTrackModal .new-track-quick-btn {
+        white-space: normal;
+      }
+
+      #pitWallModal .pace-group {
+        flex-wrap: wrap;
+      }
+
+      .winner-banner {
+        width: calc(100% - 16px);
+        white-space: normal;
+        justify-content: center;
+        text-align: center;
+        border-radius: 12px;
+      }
+
+      #targetLapsHeader {
+        flex-shrink: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .standing-row {
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+      }
+
+      .standing-row .atr-wrap {
+        grid-column: 2 / -1;
+      }
+
+      .hof-info {
+        min-width: 0;
+      }
+
+      .hof-clone-wrap {
+        flex-wrap: wrap;
+        max-width: 100%;
+      }
+
+      .hof-clone-wrap select {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .podium-overlay.visible {
+        position: static;
+        padding: 14px 8px;
+      }
+
+      .podium-overlay.visible ~ .canvas-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px), (pointer: coarse) {
+      .audio-submenu {
+        position: fixed;
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        max-height: 70vh;
+        overflow-y: auto;
+      }
+
+      .audio-check-row {
+        min-height: 32px;
+      }
+    }
+
+    @media (pointer: coarse) {
+      select,
+      input[type="text"],
+      input[type="number"] {
+        font-size: 16px !important;
+      }
+
+      .control-group input[type="number"] {
+        width: 68px;
+      }
+
+      button, select, .file-btn {
+        touch-action: manipulation;
       }
     }
 
@@ -2858,11 +2998,14 @@
           <button id="btnTitleStart" type="button" class="title-start" autofocus>Start Now</button>
           <button id="btnTitleHelp" type="button">How It Works</button>
         </div>
+        <div id="appVersion" class="app-version"></div>
       </div>
       <button id="btnCloseTitleModal" class="modal-close" type="button" title="Go to the track without starting" aria-label="Close title page">&times;</button>
     </div>
   </dialog>
+  <script src="js/version.js"></script>
   <script>
+    document.getElementById('appVersion').textContent = 'v' + window.APP_VERSION;
     // Open before the app scripts load so the title page is the first thing visitors see
     document.getElementById('titleModal').showModal();
   </script>
